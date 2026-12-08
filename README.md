@@ -7,7 +7,7 @@
   <a href="https://github.com/AnalyticsWithSushil/AnalyticsWithSushil/network/members"><img src="https://img.shields.io/github/forks/AnalyticsWithSushil/AnalyticsWithSushil?style=for-the-badge&color=22C55E" alt="GitHub forks" /></a>
   <a href="https://github.com/AnalyticsWithSushil/AnalyticsWithSushil/issues"><img src="https://img.shields.io/github/issues/AnalyticsWithSushil/AnalyticsWithSushil?style=for-the-badge&color=EF4444" alt="GitHub issues" /></a>
   <a href="https://github.com/AnalyticsWithSushil/AnalyticsWithSushil/pulls"><img src="https://img.shields.io/github/issues-pr/AnalyticsWithSushil/AnalyticsWithSushil?style=for-the-badge&color=8B5CF6" alt="GitHub pull requests" /></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-8B5CF6?style=for-the-badge" alt="MIT License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-8B5CF6?style=for-the-badge" alt="CC BY-NC-SA 4.0 License" /></a>
 </p>
 
 <p align="center">
@@ -300,7 +300,7 @@ AnalyticsWithSushil/
 │   └── dbt_v2_yaml_macros_demo/
 ├── .sqlfluff
 ├── dbt_project.yml
-├── LICENSE.txt
+├── LICENSE
 └── README.md
 ```
 
@@ -464,7 +464,9 @@ engineering patterns, feel free to reach out using any of the channels below.
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE.txt), copyright (c) 2026 Analytics with Sushil.
+Copyright (c) 2026 Sushil Behera, [Analytics With Sushil](https://analyticswithsushil.com).
+
+This project is licensed under [CC BY-NC-SA 4.0](LICENSE). You are welcome to learn from it, fork it and build on it with credit. You may not sell it or use it in paid courses or training without written permission. For commercial or team use, write to hello@analyticswithsushil.com.
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=soft&color=0:0ea5e9,100:8b5cf6&height=90&section=footer&text=Built%20for%20insights%20and%20impact&fontSize=24" alt="footer banner" />
