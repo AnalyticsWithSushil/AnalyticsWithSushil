@@ -6,9 +6,9 @@ version: 2
 # Documents the ephemeral materialization demo (demo_26).
 #
 # Two models work together:
-#   demo_26_ephemeral_base     — ephemeral; never creates a DB object.
+#   demo_26_ephemeral_base, ephemeral; never creates a DB object.
 #                                Injected as a CTE into every consumer.
-#   demo_26_ephemeral_consumer — view; references the ephemeral base.
+#   demo_26_ephemeral_consumer, view; references the ephemeral base.
 #                                Compiled SQL contains the base SQL inline.
 #
 # Verify the CTE injection with:
@@ -19,7 +19,7 @@ version: 2
 models:
 
   # -------------------------------------------------------------------------
-  # demo_26_ephemeral_base  (ephemeral — no DB object created)
+  # demo_26_ephemeral_base  (ephemeral, no DB object created)
   # -------------------------------------------------------------------------
   - name: demo_26_ephemeral_base
     description: >
@@ -63,7 +63,7 @@ models:
       - name: spending_tier
         description: >
           Bucketed spend label derived from total_amount.
-          low  = < $40  |  mid = $40–$99  |  high = $100+
+          low  = < $40  |  mid = $40, $99  |  high = $100+
         data_tests:
           - not_null
           - accepted_values:
@@ -81,7 +81,7 @@ models:
           - not_null
 
   # -------------------------------------------------------------------------
-  # demo_26_ephemeral_consumer  (view — shows the CTE injection)
+  # demo_26_ephemeral_consumer  (view, shows the CTE injection)
   # -------------------------------------------------------------------------
   - name: demo_26_ephemeral_consumer
     description: >
@@ -104,7 +104,7 @@ models:
         data_tests:
           - not_null
       - name: spending_tier
-        description: Spend bucket — low, mid, or high.
+        description: Spend bucket, low, mid, or high.
         data_tests:
           - not_null
           - accepted_values:
@@ -127,7 +127,7 @@ models:
       - name: high_value_count
         description: Number of transactions with total_amount >= $100.
       - name: high_value_pct
-        description: Percentage of transactions that are high-value (0–100).
+        description: Percentage of transactions that are high-value (0-100).
 
 # ---------------------------------------------------------------------------
 # Unit Tests
@@ -190,11 +190,11 @@ unit_tests:
         - {transaction_id: 'T5', revenue_category: 'Other'}
 
   # ── Test 3: consumer aggregation + high_value_pct ─────────────────────────
-  # dbt-fusion 2.0 preview limitation: unit-testing a non-ephemeral model
+  # dbt v2 2.0 preview limitation: unit-testing a non-ephemeral model
   # that references an ephemeral upstream fails during schema inference
   # ("cannot resolve schema for __dbt__cte__<name>") regardless of whether
   # the ephemeral model or its own inputs are mocked.  This test is omitted
-  # until dbt-fusion adds full ephemeral-CTE support for unit tests.
+  # until dbt v2 adds full ephemeral-CTE support for unit tests.
   # The consumer's GROUP BY / ROUND / NULLIF logic is low-risk given that
   # the base model's classification logic is covered by the two tests above.
 

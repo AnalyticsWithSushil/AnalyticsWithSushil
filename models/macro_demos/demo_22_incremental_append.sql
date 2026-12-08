@@ -13,11 +13,11 @@
   STRATEGY: append
   -----------------------------------------------------------------------
   Appends new in-park sales transactions to a growing ledger.
-  No MERGE — no deduplication — pure INSERT INTO ... SELECT.
+  No MERGE, no deduplication, pure INSERT INTO ... SELECT.
 
   WHY APPEND IS SAFE HERE:
     Sales transactions are immutable once posted. A transaction_id
-    is never updated or corrected — adjustments create a new offsetting row.
+    is never updated or corrected: adjustments create a new offsetting row.
     Using merge would pay for a MATCHED check that can never fire.
 
   WATERMARK COLUMN: visit_date
@@ -32,7 +32,7 @@
 
   on_schema_change = 'append_new_columns':
     New columns added upstream will be added to the target table on the
-    next run. 'sync_all_columns' is intentionally avoided here — removing
+    next run. 'sync_all_columns' is intentionally avoided here: removing
     a column from an append-only ledger would destroy historical data.
 
   full_refresh = false:

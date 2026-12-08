@@ -20,15 +20,15 @@
       INSERT OVERWRITE INTO <target> SELECT ... FROM <source>
     This deletes all rows in the target and reinserts whatever the SELECT
     returns. The scope of the overwrite is determined by the is_incremental()
-    WHERE clause below — not by cluster_by. cluster_by is a performance
+    WHERE clause below: not by cluster_by. cluster_by is a performance
     optimisation (micro-partition pruning), not a correctness requirement.
 
   WHY INSERT OVERWRITE OVER DELETE+INSERT HERE:
-    Monthly aggregates are fully recomputed from scratch — every row in
+    Monthly aggregates are fully recomputed from scratch: every row in
     the month window is recalculated. insert_overwrite expresses this
     intent directly and avoids a separate DELETE statement.
 
-  CLUSTER_BY revenue_month — strongly recommended for performance:
+  CLUSTER_BY revenue_month: strongly recommended for performance:
     Without it, Snowflake must scan all micro-partitions during the overwrite.
     With it, Snowflake prunes to only the partitions touched by the WHERE filter.
 

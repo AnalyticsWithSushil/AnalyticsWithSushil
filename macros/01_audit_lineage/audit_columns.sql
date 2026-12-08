@@ -1,8 +1,8 @@
 {#
   audit_columns()
   Injects 4 standard audit columns into any mart SELECT list.
-  Enables SOX-style pipeline traceability — every row carries the run that produced it.
-  Usage: {{ audit_columns() }}  — add as last columns in any mart SELECT
+  Enables SOX-style pipeline traceability: every row carries the run that produced it.
+  Usage: {{ audit_columns() }}: add as last columns in any mart SELECT
 #}
 
 {% macro audit_columns() %}

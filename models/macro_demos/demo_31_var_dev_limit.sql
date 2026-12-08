@@ -22,7 +22,7 @@
       dbt run --vars '{"dev_row_limit": 100}' --select demo_31_var_dev_limit
 
   CONVENTION:
-    Never set dev_row_limit in dbt_project.yml — that would accidentally
+    Never set dev_row_limit in dbt_project.yml: that would accidentally
     cap prod runs. Set it only in developer-local profiles.yml overrides
     or in CI job step env vars. The default is none (no limit).
 

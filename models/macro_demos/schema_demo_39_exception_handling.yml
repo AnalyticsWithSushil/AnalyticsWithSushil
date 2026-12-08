@@ -27,7 +27,7 @@ models:
         data_tests:
           - not_null
       - name: demo_status
-        description: Selected exception mode—safe, warn, or error.
+        description: Selected exception mode, safe, warn, or error.
         data_type: varchar
         data_tests:
           - not_null

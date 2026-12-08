@@ -34,7 +34,7 @@
     carrying model-specific warehouse logic.
 
   SNOWFLAKE NOTE:
-    USE WAREHOUSE switches the session warehouse only — other concurrent
+    USE WAREHOUSE switches the session warehouse only: other concurrent
     sessions are unaffected. Billing on the new warehouse starts immediately
     and stops when the session switches back or closes.
 */

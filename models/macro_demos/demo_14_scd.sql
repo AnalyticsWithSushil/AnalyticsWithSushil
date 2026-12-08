@@ -5,7 +5,7 @@
 
 {#
   Reads only current (active) rows from the snp_customers snapshot using
-  read_current_snapshot() — downstream models stay clean without repeating
+  read_current_snapshot(): downstream models stay clean without repeating
   the dbt_valid_to IS NULL filter.
   Also surfaces SCD metadata columns via scd_metadata_columns().
 #}

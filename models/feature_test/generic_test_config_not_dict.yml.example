@@ -14,5 +14,5 @@
 #   Older runtimes could surface an internal-looking parser exception.
 #
 # After:
-#   Newer dbt/Fusion should surface a clear YAML/config parsing error with file
+#   Newer dbt v2 should surface a clear YAML/config parsing error with file
 #   and field context.

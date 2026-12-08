@@ -8,7 +8,7 @@ models:
       to `is_haunted = TRUE`. One row per haunted house. Grain is `haunted_house_id`.
 
       `ride_id` is cast to integer and aliased as `haunted_house_id`. `thrill_level`
-      is converted to a numeric `fear_level` (1–5) using the standard mapping.
+      is converted to a numeric `fear_level` (1-5) using the standard mapping.
       See `{{ doc('fear_level_mapping') }}` for the full mapping table.
 
       This model is the reference dimension for all haunted house analytics.
@@ -27,7 +27,7 @@ models:
       - name: haunted_house_name
         description: >
           Display name of the haunted house, sourced from `raw_rides.ride_name`.
-          Treated as a business key — should be unique within the haunted house set.
+          Treated as a business key, should be unique within the haunted house set.
         data_tests:
           - unique
           - not_null
@@ -60,7 +60,7 @@ models:
 
       This distributes tickets evenly across all haunted houses by round-robin assignment,
       which is an approximation for analytical purposes. Do not treat these assignments
-      as ground-truth visit records — they are inferred, not recorded.
+      as ground-truth visit records, they are inferred, not recorded.
 
       `ticket_price` is sourced from `raw_tickets.final_price` (amount actually paid).
 
@@ -69,7 +69,7 @@ models:
       - name: ticket_id
         description: >
           Natural primary key for the ticket record, sourced from `raw_tickets.ticket_id`.
-          Varchar. Unique — each ticket is assigned to exactly one haunted house.
+          Varchar. Unique, each ticket is assigned to exactly one haunted house.
         data_tests:
           - unique
           - not_null
@@ -84,7 +84,7 @@ models:
       - name: haunted_house_id
         description: >
           Foreign key to `stg_external_haunted__haunted_houses.haunted_house_id`.
-          Assigned deterministically by round-robin distribution — not recorded at
+          Assigned deterministically by round-robin distribution, not recorded at
           point of sale. See model description for the assignment formula.
         data_tests:
           - not_null
@@ -124,7 +124,7 @@ unit_tests:
     model: stg_external_haunted__haunted_houses
     description: >
       Verifies that WHERE is_haunted = true excludes non-haunted rides.
-      Two rows in, one row out — only the haunted ride must appear in output.
+      Two rows in, one row out, only the haunted ride must appear in output.
       Also confirms thrill_level 'extreme' maps to fear_level 5.
     given:
       - input: source('external_haunted', 'haunted_houses')

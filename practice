@@ -9,20 +9,20 @@ USE DATABASE RAW;
 USE ROLE    ACCOUNTADMIN;
 USE WAREHOUSE DBT_WH;
 
-CREATE SCHEMA IF NOT EXISTS RAW.ZOMATO_CUSTOMERS;
-CREATE SCHEMA IF NOT EXISTS RAW.ZOMATO_TRANSACTIONAL;
-CREATE SCHEMA IF NOT EXISTS RAW.ZOMATO_PAYMENTS;
-CREATE SCHEMA IF NOT EXISTS RAW.ZOMATO_DELIVERY;
-CREATE SCHEMA IF NOT EXISTS RAW.ZOMATO_ENGAGEMENT;
-CREATE SCHEMA IF NOT EXISTS RAW.ZOMATO_GEOGRAPHY;
-CREATE SCHEMA IF NOT EXISTS RAW.ZOMATO_RESTAURANTS;
-CREATE SCHEMA IF NOT EXISTS RAW.ZOMATO_PROMOTIONS;
-CREATE SCHEMA IF NOT EXISTS RAW.ZOMATO_SUPPORT;
+CREATE SCHEMA IF NOT EXISTS RAW.QUICKBITE_CUSTOMERS;
+CREATE SCHEMA IF NOT EXISTS RAW.QUICKBITE_TRANSACTIONAL;
+CREATE SCHEMA IF NOT EXISTS RAW.QUICKBITE_PAYMENTS;
+CREATE SCHEMA IF NOT EXISTS RAW.QUICKBITE_DELIVERY;
+CREATE SCHEMA IF NOT EXISTS RAW.QUICKBITE_ENGAGEMENT;
+CREATE SCHEMA IF NOT EXISTS RAW.QUICKBITE_GEOGRAPHY;
+CREATE SCHEMA IF NOT EXISTS RAW.QUICKBITE_RESTAURANTS;
+CREATE SCHEMA IF NOT EXISTS RAW.QUICKBITE_PROMOTIONS;
+CREATE SCHEMA IF NOT EXISTS RAW.QUICKBITE_SUPPORT;
 
 -- -------------------------------------------------------
 -- GEOGRAPHY
 -- -------------------------------------------------------
-CREATE OR REPLACE TABLE RAW.ZOMATO_GEOGRAPHY.CITIES (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_GEOGRAPHY.CITIES (
     city_id             VARCHAR(10)     NOT NULL,
     city_name           VARCHAR(100)    NOT NULL,
     state               VARCHAR(100)    NOT NULL,
@@ -33,7 +33,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_GEOGRAPHY.CITIES (
     _fivetran_synced    TIMESTAMP_NTZ   NOT NULL
 );
 
-CREATE OR REPLACE TABLE RAW.ZOMATO_GEOGRAPHY.AREAS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_GEOGRAPHY.AREAS (
     area_id             VARCHAR(20)     NOT NULL,
     city_id             VARCHAR(10)     NOT NULL,
     area_name           VARCHAR(200)    NOT NULL,
@@ -44,7 +44,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_GEOGRAPHY.AREAS (
 -- -------------------------------------------------------
 -- RESTAURANTS
 -- -------------------------------------------------------
-CREATE OR REPLACE TABLE RAW.ZOMATO_RESTAURANTS.RESTAURANTS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_RESTAURANTS.RESTAURANTS (
     restaurant_id               VARCHAR(20)     NOT NULL,
     restaurant_name             VARCHAR(300)    NOT NULL,
     city_id                     VARCHAR(10)     NOT NULL,
@@ -65,7 +65,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_RESTAURANTS.RESTAURANTS (
     _fivetran_synced            TIMESTAMP_NTZ   NOT NULL
 );
 
-CREATE OR REPLACE TABLE RAW.ZOMATO_RESTAURANTS.MENU_ITEMS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_RESTAURANTS.MENU_ITEMS (
     menu_item_id        VARCHAR(20)     NOT NULL,
     restaurant_id       VARCHAR(20)     NOT NULL,
     item_name           VARCHAR(300)    NOT NULL,
@@ -79,7 +79,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_RESTAURANTS.MENU_ITEMS (
 -- -------------------------------------------------------
 -- CUSTOMERS
 -- -------------------------------------------------------
-CREATE OR REPLACE TABLE RAW.ZOMATO_CUSTOMERS.CUSTOMERS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_CUSTOMERS.CUSTOMERS (
     customer_id         VARCHAR(20)     NOT NULL,
     customer_name       VARCHAR(200)    NOT NULL,
     customer_email      VARCHAR(300)    NOT NULL,
@@ -95,7 +95,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_CUSTOMERS.CUSTOMERS (
     _fivetran_synced    TIMESTAMP_NTZ   NOT NULL
 );
 
-CREATE OR REPLACE TABLE RAW.ZOMATO_CUSTOMERS.CUSTOMER_ADDRESSES (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_CUSTOMERS.CUSTOMER_ADDRESSES (
     address_id          VARCHAR(20)     NOT NULL,
     customer_id         VARCHAR(20)     NOT NULL,
     address_text        VARCHAR(500)    NOT NULL,
@@ -107,7 +107,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_CUSTOMERS.CUSTOMER_ADDRESSES (
 -- -------------------------------------------------------
 -- DELIVERY
 -- -------------------------------------------------------
-CREATE OR REPLACE TABLE RAW.ZOMATO_DELIVERY.DELIVERY_PARTNERS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_DELIVERY.DELIVERY_PARTNERS (
     delivery_partner_id             VARCHAR(20)     NOT NULL,
     partner_name                    VARCHAR(200)    NOT NULL,
     partner_phone                   VARCHAR(15)     NOT NULL,
@@ -123,7 +123,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_DELIVERY.DELIVERY_PARTNERS (
     _fivetran_synced                TIMESTAMP_NTZ   NOT NULL
 );
 
-CREATE OR REPLACE TABLE RAW.ZOMATO_DELIVERY.DELIVERIES (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_DELIVERY.DELIVERIES (
     delivery_id                 VARCHAR(20)     NOT NULL,
     order_id                    VARCHAR(20)     NOT NULL,
     delivery_partner_id         VARCHAR(20)     NOT NULL,
@@ -143,7 +143,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_DELIVERY.DELIVERIES (
 -- -------------------------------------------------------
 -- TRANSACTIONAL (ORDERS)
 -- -------------------------------------------------------
-CREATE OR REPLACE TABLE RAW.ZOMATO_TRANSACTIONAL.ORDERS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_TRANSACTIONAL.ORDERS (
     order_id                    VARCHAR(20)     NOT NULL,
     customer_id                 VARCHAR(20)     NOT NULL,
     restaurant_id               VARCHAR(20)     NOT NULL,
@@ -169,7 +169,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_TRANSACTIONAL.ORDERS (
     _fivetran_synced            TIMESTAMP_NTZ   NOT NULL
 );
 
-CREATE OR REPLACE TABLE RAW.ZOMATO_TRANSACTIONAL.ORDER_ITEMS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_TRANSACTIONAL.ORDER_ITEMS (
     order_item_id               VARCHAR(20)     NOT NULL,
     order_id                    VARCHAR(20)     NOT NULL,
     menu_item_id                VARCHAR(20)     NOT NULL,
@@ -187,14 +187,14 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_TRANSACTIONAL.ORDER_ITEMS (
 -- -------------------------------------------------------
 -- PAYMENTS
 -- -------------------------------------------------------
-CREATE OR REPLACE TABLE RAW.ZOMATO_PAYMENTS.PAYMENT_METHODS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_PAYMENTS.PAYMENT_METHODS (
     payment_method_id           VARCHAR(20)     NOT NULL,
     payment_method_name         VARCHAR(50)     NOT NULL,
     payment_method_group        VARCHAR(20)     NOT NULL,
     gateway_fee_rate            FLOAT           NOT NULL
 );
 
-CREATE OR REPLACE TABLE RAW.ZOMATO_PAYMENTS.PAYMENTS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_PAYMENTS.PAYMENTS (
     payment_id                  VARCHAR(20)     NOT NULL,
     order_id                    VARCHAR(20)     NOT NULL,
     payment_status              VARCHAR(20)     NOT NULL,
@@ -209,7 +209,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_PAYMENTS.PAYMENTS (
 -- -------------------------------------------------------
 -- ENGAGEMENT (RATINGS & REVIEWS)
 -- -------------------------------------------------------
-CREATE OR REPLACE TABLE RAW.ZOMATO_ENGAGEMENT.RATINGS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_ENGAGEMENT.RATINGS (
     rating_id                   VARCHAR(20)     NOT NULL,
     order_id                    VARCHAR(20)     NOT NULL,
     customer_id                 VARCHAR(20)     NOT NULL,
@@ -222,7 +222,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_ENGAGEMENT.RATINGS (
     _airbyte_extracted_at       TIMESTAMP_NTZ   NOT NULL
 );
 
-CREATE OR REPLACE TABLE RAW.ZOMATO_ENGAGEMENT.REVIEWS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_ENGAGEMENT.REVIEWS (
     review_id                   VARCHAR(20)     NOT NULL,
     rating_id                   VARCHAR(20)     NOT NULL,
     review_text                 VARCHAR(2000),
@@ -234,7 +234,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_ENGAGEMENT.REVIEWS (
 -- -------------------------------------------------------
 -- PROMOTIONS
 -- -------------------------------------------------------
-CREATE OR REPLACE TABLE RAW.ZOMATO_PROMOTIONS.PROMOTIONS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_PROMOTIONS.PROMOTIONS (
     promo_id                        VARCHAR(20)     NOT NULL,
     promo_code                      VARCHAR(50)     NOT NULL,
     promo_name                      VARCHAR(200)    NOT NULL,
@@ -254,7 +254,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_PROMOTIONS.PROMOTIONS (
     _fivetran_synced                TIMESTAMP_NTZ   NOT NULL
 );
 
-CREATE OR REPLACE TABLE RAW.ZOMATO_PROMOTIONS.PROMO_REDEMPTIONS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_PROMOTIONS.PROMO_REDEMPTIONS (
     redemption_id               VARCHAR(20)     NOT NULL,
     order_id                    VARCHAR(20)     NOT NULL,
     promo_id                    VARCHAR(20)     NOT NULL,
@@ -269,7 +269,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_PROMOTIONS.PROMO_REDEMPTIONS (
 -- -------------------------------------------------------
 -- SUPPORT
 -- -------------------------------------------------------
-CREATE OR REPLACE TABLE RAW.ZOMATO_SUPPORT.SUPPORT_TICKETS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_SUPPORT.SUPPORT_TICKETS (
     ticket_id                   VARCHAR(20)     NOT NULL,
     customer_id                 VARCHAR(20)     NOT NULL,
     order_id                    VARCHAR(20),
@@ -286,7 +286,7 @@ CREATE OR REPLACE TABLE RAW.ZOMATO_SUPPORT.SUPPORT_TICKETS (
     _airbyte_extracted_at       TIMESTAMP_NTZ   NOT NULL
 );
 
-CREATE OR REPLACE TABLE RAW.ZOMATO_SUPPORT.TICKET_COMMENTS (
+CREATE OR REPLACE TABLE RAW.QUICKBITE_SUPPORT.TICKET_COMMENTS (
     comment_id                  VARCHAR(20)     NOT NULL,
     ticket_id                   VARCHAR(20)     NOT NULL,
     commenter_type              VARCHAR(10)     NOT NULL,
@@ -331,29 +331,29 @@ USE DATABASE RAW;
 -- -------------------------------------------------------
 -- Truncate in reverse FK dependency order
 -- -------------------------------------------------------
-TRUNCATE TABLE RAW.ZOMATO_SUPPORT.TICKET_COMMENTS;
-TRUNCATE TABLE RAW.ZOMATO_SUPPORT.SUPPORT_TICKETS;
-TRUNCATE TABLE RAW.ZOMATO_PROMOTIONS.PROMO_REDEMPTIONS;
-TRUNCATE TABLE RAW.ZOMATO_ENGAGEMENT.REVIEWS;
-TRUNCATE TABLE RAW.ZOMATO_ENGAGEMENT.RATINGS;
-TRUNCATE TABLE RAW.ZOMATO_PAYMENTS.PAYMENTS;
-TRUNCATE TABLE RAW.ZOMATO_DELIVERY.DELIVERIES;
-TRUNCATE TABLE RAW.ZOMATO_TRANSACTIONAL.ORDER_ITEMS;
-TRUNCATE TABLE RAW.ZOMATO_TRANSACTIONAL.ORDERS;
-TRUNCATE TABLE RAW.ZOMATO_DELIVERY.DELIVERY_PARTNERS;
-TRUNCATE TABLE RAW.ZOMATO_CUSTOMERS.CUSTOMER_ADDRESSES;
-TRUNCATE TABLE RAW.ZOMATO_CUSTOMERS.CUSTOMERS;
-TRUNCATE TABLE RAW.ZOMATO_RESTAURANTS.MENU_ITEMS;
-TRUNCATE TABLE RAW.ZOMATO_RESTAURANTS.RESTAURANTS;
-TRUNCATE TABLE RAW.ZOMATO_PROMOTIONS.PROMOTIONS;
-TRUNCATE TABLE RAW.ZOMATO_PAYMENTS.PAYMENT_METHODS;
-TRUNCATE TABLE RAW.ZOMATO_GEOGRAPHY.AREAS;
-TRUNCATE TABLE RAW.ZOMATO_GEOGRAPHY.CITIES;
+TRUNCATE TABLE RAW.QUICKBITE_SUPPORT.TICKET_COMMENTS;
+TRUNCATE TABLE RAW.QUICKBITE_SUPPORT.SUPPORT_TICKETS;
+TRUNCATE TABLE RAW.QUICKBITE_PROMOTIONS.PROMO_REDEMPTIONS;
+TRUNCATE TABLE RAW.QUICKBITE_ENGAGEMENT.REVIEWS;
+TRUNCATE TABLE RAW.QUICKBITE_ENGAGEMENT.RATINGS;
+TRUNCATE TABLE RAW.QUICKBITE_PAYMENTS.PAYMENTS;
+TRUNCATE TABLE RAW.QUICKBITE_DELIVERY.DELIVERIES;
+TRUNCATE TABLE RAW.QUICKBITE_TRANSACTIONAL.ORDER_ITEMS;
+TRUNCATE TABLE RAW.QUICKBITE_TRANSACTIONAL.ORDERS;
+TRUNCATE TABLE RAW.QUICKBITE_DELIVERY.DELIVERY_PARTNERS;
+TRUNCATE TABLE RAW.QUICKBITE_CUSTOMERS.CUSTOMER_ADDRESSES;
+TRUNCATE TABLE RAW.QUICKBITE_CUSTOMERS.CUSTOMERS;
+TRUNCATE TABLE RAW.QUICKBITE_RESTAURANTS.MENU_ITEMS;
+TRUNCATE TABLE RAW.QUICKBITE_RESTAURANTS.RESTAURANTS;
+TRUNCATE TABLE RAW.QUICKBITE_PROMOTIONS.PROMOTIONS;
+TRUNCATE TABLE RAW.QUICKBITE_PAYMENTS.PAYMENT_METHODS;
+TRUNCATE TABLE RAW.QUICKBITE_GEOGRAPHY.AREAS;
+TRUNCATE TABLE RAW.QUICKBITE_GEOGRAPHY.CITIES;
 
 -- -------------------------------------------------------
 -- CITIES - 20 rows (tier 1/2/3 Indian cities)
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_GEOGRAPHY.CITIES VALUES
+INSERT INTO RAW.QUICKBITE_GEOGRAPHY.CITIES VALUES
 ('01', 'Mumbai',          'Maharashtra',    '1', TRUE,  TRUE,  '2015-01-01', CURRENT_TIMESTAMP()),
 ('02', 'Delhi',           'Delhi',          '1', TRUE,  TRUE,  '2015-01-01', CURRENT_TIMESTAMP()),
 ('03', 'Bengaluru',       'Karnataka',      '1', TRUE,  TRUE,  '2015-03-01', CURRENT_TIMESTAMP()),
@@ -378,7 +378,7 @@ INSERT INTO RAW.ZOMATO_GEOGRAPHY.CITIES VALUES
 -- -------------------------------------------------------
 -- AREAS - 5,000 rows (AREA000001 - AREA005000)
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_GEOGRAPHY.AREAS
+INSERT INTO RAW.QUICKBITE_GEOGRAPHY.AREAS
 SELECT
     'AREA' || LPAD((ROW_NUMBER() OVER (ORDER BY SEQ4()))::VARCHAR, 6, '0'),
     LPAD((UNIFORM(1, 20, RANDOM()))::VARCHAR, 2, '0'),
@@ -390,7 +390,7 @@ FROM TABLE(GENERATOR(ROWCOUNT => 5000));
 -- -------------------------------------------------------
 -- PAYMENT METHODS - 10 rows (static reference)
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_PAYMENTS.PAYMENT_METHODS VALUES
+INSERT INTO RAW.QUICKBITE_PAYMENTS.PAYMENT_METHODS VALUES
 ('PM01', 'upi',              'digital', 0.0050),
 ('PM02', 'credit_card',      'card',    0.0200),
 ('PM03', 'debit_card',       'card',    0.0150),
@@ -405,7 +405,7 @@ INSERT INTO RAW.ZOMATO_PAYMENTS.PAYMENT_METHODS VALUES
 -- -------------------------------------------------------
 -- PROMOTIONS - 5,000 rows (PRO00000001 - PRO00005000)
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_PROMOTIONS.PROMOTIONS
+INSERT INTO RAW.QUICKBITE_PROMOTIONS.PROMOTIONS
 SELECT
     'PRO' || LPAD((SEQ4() + 1)::VARCHAR, 8, '0'),
     'CODE' || LPAD((SEQ4() + 1)::VARCHAR, 8, '0'),
@@ -421,7 +421,7 @@ SELECT
         WHEN 2 THEN UNIFORM(20, 200, RANDOM())::NUMBER(10,2)
         ELSE 0
     END,
-    CASE UNIFORM(1, 2, RANDOM()) WHEN 1 THEN 'zomato' ELSE 'restaurant' END,
+    CASE UNIFORM(1, 2, RANDOM()) WHEN 1 THEN 'quickbite' ELSE 'restaurant' END,
     (UNIFORM(0, 300, RANDOM()))::NUMBER(10,2),
     UNIFORM(100, 100000, RANDOM()),
     UNIFORM(1, 5, RANDOM()),
@@ -438,7 +438,7 @@ FROM TABLE(GENERATOR(ROWCOUNT => 5000));
 -- -------------------------------------------------------
 -- RESTAURANTS - 5,000 rows (RST00000001 - RST00005000)
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_RESTAURANTS.RESTAURANTS
+INSERT INTO RAW.QUICKBITE_RESTAURANTS.RESTAURANTS
 SELECT
     'RST' || LPAD((SEQ4() + 1)::VARCHAR, 8, '0'),
     'Restaurant_' || LPAD((SEQ4() + 1)::VARCHAR, 8, '0'),
@@ -475,7 +475,7 @@ FROM TABLE(GENERATOR(ROWCOUNT => 5000));
 -- MENU ITEMS - 25,000 rows (MI0000000001 - MI0000025000)
 -- 5 items per restaurant on average
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_RESTAURANTS.MENU_ITEMS
+INSERT INTO RAW.QUICKBITE_RESTAURANTS.MENU_ITEMS
 SELECT
     'MI' || LPAD((SEQ4() + 1)::VARCHAR, 10, '0'),
     'RST' || LPAD((UNIFORM(1, 5000, RANDOM()))::VARCHAR, 8, '0'),
@@ -496,7 +496,7 @@ FROM TABLE(GENERATOR(ROWCOUNT => 25000));
 -- -------------------------------------------------------
 -- CUSTOMERS - 10,000 rows (C0000000001 - C0000010000)
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_CUSTOMERS.CUSTOMERS
+INSERT INTO RAW.QUICKBITE_CUSTOMERS.CUSTOMERS
 SELECT
     'C' || LPAD((SEQ4() + 1)::VARCHAR, 10, '0'),
     'Customer_' || LPAD((SEQ4() + 1)::VARCHAR, 10, '0'),
@@ -524,7 +524,7 @@ FROM TABLE(GENERATOR(ROWCOUNT => 10000));
 -- CUSTOMER ADDRESSES - 15,000 rows (ADDR000000001 - ADDR000015000)
 -- ~1.5 addresses per customer on average
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_CUSTOMERS.CUSTOMER_ADDRESSES
+INSERT INTO RAW.QUICKBITE_CUSTOMERS.CUSTOMER_ADDRESSES
 SELECT
     'ADDR' || LPAD((SEQ4() + 1)::VARCHAR, 12, '0'),
     'C' || LPAD((UNIFORM(1, 10000, RANDOM()))::VARCHAR, 10, '0'),
@@ -539,7 +539,7 @@ FROM TABLE(GENERATOR(ROWCOUNT => 15000));
 -- -------------------------------------------------------
 -- DELIVERY PARTNERS - 5,000 rows (DP000000001 - DP000005000)
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_DELIVERY.DELIVERY_PARTNERS
+INSERT INTO RAW.QUICKBITE_DELIVERY.DELIVERY_PARTNERS
 SELECT
     'DP' || LPAD((SEQ4() + 1)::VARCHAR, 9, '0'),
     'Partner_' || LPAD((SEQ4() + 1)::VARCHAR, 9, '0'),
@@ -564,7 +564,7 @@ FROM TABLE(GENERATOR(ROWCOUNT => 5000));
 -- Status distribution: delivered 72%, cancelled 10%, refunded 5%,
 --                      out_for_delivery 8%, preparing 3%, accepted 2%
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_TRANSACTIONAL.ORDERS
+INSERT INTO RAW.QUICKBITE_TRANSACTIONAL.ORDERS
 WITH base AS (
     SELECT
         SEQ4() + 1                              AS row_num,
@@ -649,7 +649,7 @@ FROM base;
 -- ORDER ITEMS - ~150,000 rows (3 items per order via CROSS JOIN)
 -- FK-consistent: order_id and restaurant_id pulled from ORDERS
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_TRANSACTIONAL.ORDER_ITEMS
+INSERT INTO RAW.QUICKBITE_TRANSACTIONAL.ORDER_ITEMS
 SELECT
     'OI' || LPAD((ROW_NUMBER() OVER (ORDER BY o.order_id, g.item_num))::VARCHAR, 13, '0'),
     o.order_id,
@@ -672,14 +672,14 @@ SELECT
     END::NUMBER(8,2),
     CURRENT_TIMESTAMP(),
     CURRENT_TIMESTAMP()
-FROM RAW.ZOMATO_TRANSACTIONAL.ORDERS o
+FROM RAW.QUICKBITE_TRANSACTIONAL.ORDERS o
 CROSS JOIN (SELECT SEQ4() + 1 AS item_num FROM TABLE(GENERATOR(ROWCOUNT => 3))) g;
 
 -- -------------------------------------------------------
 -- DELIVERIES - ~42,500 rows
 -- Only delivered, out_for_delivery, refunded orders get deliveries
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_DELIVERY.DELIVERIES
+INSERT INTO RAW.QUICKBITE_DELIVERY.DELIVERIES
 SELECT
     'DLV' || LPAD((ROW_NUMBER() OVER (ORDER BY o.order_id))::VARCHAR, 13, '0'),
     o.order_id,
@@ -707,13 +707,13 @@ SELECT
     ROUND(UNIFORM(1.5, 35.0, RANDOM()), 2),
     DATEADD(SECOND, UNIFORM(3000, 90000, RANDOM()), o.ordered_at),
     CURRENT_TIMESTAMP()
-FROM RAW.ZOMATO_TRANSACTIONAL.ORDERS o
+FROM RAW.QUICKBITE_TRANSACTIONAL.ORDERS o
 WHERE o.order_status IN ('delivered', 'out_for_delivery', 'refunded');
 
 -- -------------------------------------------------------
 -- PAYMENTS - 50,000 rows (one payment per order)
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_PAYMENTS.PAYMENTS
+INSERT INTO RAW.QUICKBITE_PAYMENTS.PAYMENTS
 SELECT
     'PAY' || LPAD((ROW_NUMBER() OVER (ORDER BY o.order_id))::VARCHAR, 13, '0'),
     o.order_id,
@@ -733,13 +733,13 @@ SELECT
     DATEADD(SECOND, UNIFORM(0, 300, RANDOM()), o.ordered_at),
     DATEADD(DAY,    UNIFORM(1, 3, RANDOM()), o.ordered_at::DATE),
     CURRENT_TIMESTAMP()
-FROM RAW.ZOMATO_TRANSACTIONAL.ORDERS o;
+FROM RAW.QUICKBITE_TRANSACTIONAL.ORDERS o;
 
 -- -------------------------------------------------------
 -- RATINGS - ~25,200 rows (70% of delivered orders)
 -- ~36,000 delivered * 0.70 = ~25,200
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_ENGAGEMENT.RATINGS
+INSERT INTO RAW.QUICKBITE_ENGAGEMENT.RATINGS
 SELECT
     'RTG' || LPAD((ROW_NUMBER() OVER (ORDER BY o.order_id))::VARCHAR, 13, '0'),
     o.order_id,
@@ -751,14 +751,14 @@ SELECT
     ROUND((UNIFORM(1, 5, RANDOM()) + UNIFORM(1, 5, RANDOM())) / 2.0, 1),
     DATEADD(SECOND, UNIFORM(1800, 172800, RANDOM()), o.delivered_at),
     CURRENT_TIMESTAMP()
-FROM RAW.ZOMATO_TRANSACTIONAL.ORDERS o
+FROM RAW.QUICKBITE_TRANSACTIONAL.ORDERS o
 WHERE o.order_status = 'delivered'
   AND RANDOM() < 0.70;
 
 -- -------------------------------------------------------
 -- REVIEWS - ~12,500 rows (50% of ratings leave a text review)
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_ENGAGEMENT.REVIEWS
+INSERT INTO RAW.QUICKBITE_ENGAGEMENT.REVIEWS
 SELECT
     'RVW' || LPAD((ROW_NUMBER() OVER (ORDER BY r.rating_id))::VARCHAR, 13, '0'),
     r.rating_id,
@@ -775,14 +775,14 @@ SELECT
     END,
     DATEADD(SECOND, UNIFORM(0, 86400, RANDOM()), r.rated_at),
     CURRENT_TIMESTAMP()
-FROM RAW.ZOMATO_ENGAGEMENT.RATINGS r
+FROM RAW.QUICKBITE_ENGAGEMENT.RATINGS r
 WHERE RANDOM() < 0.50;
 
 -- -------------------------------------------------------
 -- PROMO REDEMPTIONS - ~10,000 rows (all orders that used a promo)
 -- 20% of 50,000 orders have promo_id set = ~10,000
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_PROMOTIONS.PROMO_REDEMPTIONS
+INSERT INTO RAW.QUICKBITE_PROMOTIONS.PROMO_REDEMPTIONS
 SELECT
     'RDM' || LPAD((ROW_NUMBER() OVER (ORDER BY o.order_id))::VARCHAR, 13, '0'),
     o.order_id,
@@ -799,13 +799,13 @@ SELECT
     END,
     o.ordered_at,
     CURRENT_TIMESTAMP()
-FROM RAW.ZOMATO_TRANSACTIONAL.ORDERS o
+FROM RAW.QUICKBITE_TRANSACTIONAL.ORDERS o
 WHERE o.promo_id IS NOT NULL;
 
 -- -------------------------------------------------------
 -- SUPPORT TICKETS - ~5,000 rows (~10% of orders)
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_SUPPORT.SUPPORT_TICKETS
+INSERT INTO RAW.QUICKBITE_SUPPORT.SUPPORT_TICKETS
 SELECT
     'TKT' || LPAD((ROW_NUMBER() OVER (ORDER BY o.order_id))::VARCHAR, 12, '0'),
     o.customer_id,
@@ -837,14 +837,14 @@ SELECT
          ELSE NULL END,
     DATEADD(SECOND, UNIFORM(3600, 259200, RANDOM()), o.ordered_at),
     CURRENT_TIMESTAMP()
-FROM RAW.ZOMATO_TRANSACTIONAL.ORDERS o
+FROM RAW.QUICKBITE_TRANSACTIONAL.ORDERS o
 WHERE RANDOM() < 0.10;
 
 -- -------------------------------------------------------
 -- TICKET COMMENTS - ~10,000 rows (2 comments per ticket)
 -- comment 1 from customer, comment 2 from agent
 -- -------------------------------------------------------
-INSERT INTO RAW.ZOMATO_SUPPORT.TICKET_COMMENTS
+INSERT INTO RAW.QUICKBITE_SUPPORT.TICKET_COMMENTS
 SELECT
     'CMT' || LPAD((ROW_NUMBER() OVER (ORDER BY t.ticket_id, g.cmt_num))::VARCHAR, 13, '0'),
     t.ticket_id,
@@ -859,5 +859,5 @@ SELECT
     END,
     DATEADD(SECOND, g.cmt_num * UNIFORM(1800, 7200, RANDOM()), t.created_at),
     CURRENT_TIMESTAMP()
-FROM RAW.ZOMATO_SUPPORT.SUPPORT_TICKETS t
+FROM RAW.QUICKBITE_SUPPORT.SUPPORT_TICKETS t
 CROSS JOIN (SELECT SEQ4() + 1 AS cmt_num FROM TABLE(GENERATOR(ROWCOUNT => 2))) g;

@@ -20,10 +20,10 @@
   STRATEGY: microbatch
   -----------------------------------------------------------------------
   Processes ticket sales in discrete daily windows. dbt orchestrates
-  the batch loop — each day is compiled and executed as a separate query,
+  the batch loop: each day is compiled and executed as a separate query,
   enabling independent retry and fine-grained observability.
 
-  REQUIRES: dbt-fusion 2.x / dbt-core 1.9+
+  REQUIRES: dbt v2 2.x / dbt-core 1.9+
 
   HOW IT WORKS:
     dbt determines the batch windows between begin (or last processed ts)
@@ -36,7 +36,7 @@
   event_time = 'purchase_ts':
     purchase_date is cast to a timestamp so dbt can perform sub-day
     filtering if batch_size is later changed to 'hour'.
-    DO NOT add a manual is_incremental() filter — dbt injects the
+    DO NOT add a manual is_incremental() filter: dbt injects the
     window filter automatically. A manual filter would double-filter rows
     or create gaps.
 
@@ -61,7 +61,7 @@
 
   Snowflake microbatch internals:
     On Snowflake, dbt implements microbatch using the delete+insert
-    strategy under the hood — each batch deletes rows in the window
+    strategy under the hood: each batch deletes rows in the window
     then inserts the recomputed results. Retry a specific failed batch:
       dbt run --select demo_25_incremental_microbatch \
                --event-time-start '2024-11-01' \

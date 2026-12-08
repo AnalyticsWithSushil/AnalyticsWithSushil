@@ -7,15 +7,15 @@
   WHY A MACRO OVER INLINE SQL:
     Inline ALTER SESSION strings work, but scatter the parameter choices
     across every model file. A shared macro means one change propagates
-    to every model that calls it — and documents the "why" in one place.
+    to every model that calls it: and documents the "why" in one place.
 
   PARAMETERS:
-    timezone          (string)  — Snowflake IANA timezone name.
+    timezone          (string): Snowflake IANA timezone name.
                                   Default 'UTC'. Use 'America/Chicago' etc.
-    week_start        (int)     — First day of the week.
+    week_start        (int): First day of the week.
                                   0 = Sunday (Snowflake default / US convention)
                                   1 = Monday (ISO 8601 / European convention)
-    use_cached_result (bool)    — Whether Snowflake may return cached results.
+    use_cached_result (bool): Whether Snowflake may return cached results.
                                   False forces a live re-execution every run.
                                   Critical for financial/compliance models.
 
@@ -24,7 +24,7 @@
     fresh connection per model thread, so changes made here never bleed
     into other models running in parallel.
 
-  USAGE (in model config — must be single-line string in dbt-fusion):
+  USAGE (in model config: must be single-line string in dbt v2):
     pre_hook="{{ set_session_params(timezone='UTC', week_start=1, use_cached_result=false) }}"
 
   RESET:

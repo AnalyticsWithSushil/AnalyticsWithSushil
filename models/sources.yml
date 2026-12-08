@@ -1,8 +1,8 @@
 version: 2
 
 # NOTE: meta, tags, freshness, and loaded_at_field are valid dbt Core (Python) syntax.
-# They are commented out below because dbt-fusion 2.0 preview does not yet support
-# these keys in sources. Uncomment when dbt-fusion gains full dbt Core parity.
+# They are commented out below because dbt v2 2.0 preview does not yet support
+# these keys in sources. Uncomment when dbt v2 gains full dbt Core parity.
 
 sources:
 
@@ -32,7 +32,7 @@ sources:
       - name: raw_customers
         description: >
           Guest master records. Each row represents one customer account.
-          Contains PII — handle with care.
+          Contains PII, handle with care.
         columns:
           - name: customer_id
             description: Surrogate primary key for a customer account
@@ -51,7 +51,7 @@ sources:
             description: >
               {{ doc('pii_warning') }}
 
-              Customer email address — must be unique across all active accounts.
+              Customer email address, must be unique across all active accounts.
               Lowercased in the staging layer (`stg_customer_data__customers`) for
               consistent deduplication. Duplicates are stored for investigation via
               the `store_failures` config.
@@ -64,7 +64,7 @@ sources:
             description: >
               {{ doc('pii_warning') }}
 
-              Customer contact phone number. Nullable — not required at registration.
+              Customer contact phone number. Nullable, not required at registration.
           - name: date_of_birth
             description: Customer date of birth (YYYY-MM-DD)
           - name: membership_type
@@ -146,7 +146,7 @@ sources:
 
       - name: raw_tickets
         description: >
-          Ticket purchase records — one row per ticket transaction.
+          Ticket purchase records, one row per ticket transaction.
           Links a customer to a specific visit date and ticket product.
         columns:
           - name: ticket_id
@@ -248,7 +248,7 @@ sources:
       - name: raw_employees
         description: >
           Employee roster including department, role, and compensation data.
-          Contains PII — handle with care.
+          Contains PII, handle with care.
         columns:
           - name: employee_id
             description: Surrogate primary key for an employee record
@@ -383,7 +383,7 @@ sources:
             description: Short human-readable summary of the event
 
   - name: customer_data
-    description: Customer master records — mapped to RAW.raw_customers
+    description: Customer master records, mapped to RAW.raw_customers
     database: "{{ target.database }}"
     schema: RAW
     tables:
@@ -449,7 +449,7 @@ sources:
             data_tests: [not_null]
 
   - name: feedback
-    description: Visitor feedback — mapped to RAW.raw_feedback
+    description: Visitor feedback, mapped to RAW.raw_feedback
     database: "{{ target.database }}"
     schema: RAW
     tables:
@@ -463,7 +463,7 @@ sources:
             data_tests: [not_null]
 
   - name: external_haunted
-    description: Haunted house data — mapped to raw_rides and raw_tickets
+    description: Haunted house data, mapped to raw_rides and raw_tickets
     database: "{{ target.database }}"
     schema: RAW
     tables:
@@ -487,7 +487,7 @@ sources:
             data_tests: [not_null]
 
   - name: employees
-    description: Employee roster — mapped to RAW.raw_employees
+    description: Employee roster, mapped to RAW.raw_employees
     database: "{{ target.database }}"
     schema: RAW
     tables:
@@ -503,7 +503,7 @@ sources:
             data_tests: [not_null]
 
   - name: sales_transactions
-    description: In-park point-of-sale transactions — mapped to RAW.raw_sales_transactions
+    description: In-park point-of-sale transactions, mapped to RAW.raw_sales_transactions
     database: "{{ target.database }}"
     schema: RAW
     tables:

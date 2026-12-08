@@ -2,7 +2,7 @@ version: 2
 
 snapshots:
   - name: snp_ticket_sales_history
-    description: SCD Type 2 history of ticket sales — tracks price, discount, and payment method changes.
+    description: SCD Type 2 history of ticket sales, tracks price, discount, and payment method changes.
     columns:
       - name: dbt_scd_id
         description: Surrogate key (hash of sale_id + dbt_updated_at). Unique across all historical versions.
@@ -21,7 +21,7 @@ snapshots:
           - not_null
 
   - name: snp_employees
-    description: SCD Type 2 history of employees — tracks any changes via updated_at timestamp.
+    description: SCD Type 2 history of employees, tracks any changes via updated_at timestamp.
     columns:
       - name: dbt_scd_id
         data_tests:
@@ -39,7 +39,7 @@ snapshots:
           - not_null
 
   - name: snp_rides
-    description: SCD Type 2 history of rides — tracks changes via updated_at timestamp.
+    description: SCD Type 2 history of rides, tracks changes via updated_at timestamp.
     columns:
       - name: dbt_scd_id
         data_tests:
@@ -57,7 +57,7 @@ snapshots:
           - not_null
 
   - name: snp_customers
-    description: SCD Type 2 history of customers — tracks contact info, VIP status, and loyalty point changes.
+    description: SCD Type 2 history of customers, tracks contact info, VIP status, and loyalty point changes.
     columns:
       - name: dbt_scd_id
         data_tests:
@@ -93,7 +93,7 @@ snapshots:
           - not_null
 
   - name: snp_haunted_house_attributes
-    description: SCD Type 2 history of haunted house attributes — capacity and fear level changes.
+    description: SCD Type 2 history of haunted house attributes, capacity and fear level changes.
     columns:
       - name: dbt_scd_id
         data_tests:
@@ -111,7 +111,7 @@ snapshots:
           - not_null
 
   - name: snp_visitor_feedback_changes
-    description: SCD Type 2 history of visitor feedback — tracks satisfaction rating and recommendation flag changes.
+    description: SCD Type 2 history of visitor feedback, tracks satisfaction rating and recommendation flag changes.
     columns:
       - name: dbt_scd_id
         data_tests:

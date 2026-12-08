@@ -1,7 +1,7 @@
 version: 2
 
 # ═════════════════════════════════════════════════════════════════════════════
-# SEMANTIC MODELS — Theme Park Platform
+# SEMANTIC MODELS, Theme Park Platform
 # ═════════════════════════════════════════════════════════════════════════════
 #
 # ── THE PROBLEM THIS FILE SOLVES ─────────────────────────────────────────────
@@ -24,11 +24,11 @@ version: 2
 #
 # This creates three cascading failures:
 #
-#   1. BOTTLENECK — Analysts wait days for engineers to write trivial SQL.
+#   1. BOTTLENECK, Analysts wait days for engineers to write trivial SQL.
 #      The data team spends 60%+ of sprint capacity on "one-off" aggregations
 #      that differ from each other only by a GROUP BY clause.
 #
-#   2. METRIC DRIFT — "Total revenue" has three different definitions across
+#   2. METRIC DRIFT, "Total revenue" has three different definitions across
 #      the analytics project:
 #        agg_daily_revenue         → ticket_revenue + in_park_revenue
 #        agg_halloween_spending    → sum(ticket_price) from fct_all_ticket_sales
@@ -37,13 +37,13 @@ version: 2
 #      from dashboards that ostensibly answer the same question. This is a trust
 #      problem that erodes confidence in the entire data platform.
 #
-#   3. NO IMPACT ANALYSIS — When a mart model changes, there is no automated
+#   3. NO IMPACT ANALYSIS, When a mart model changes, there is no automated
 #      way to know which dashboards break. Engineers find out from Slack alerts
 #      after a BI chart shows zeros or NULL.
 #
 # ── WHAT THE SEMANTIC LAYER DOES ─────────────────────────────────────────────
 #
-# This file defines the semantic layer using MetricFlow — dbt's built-in
+# This file defines the semantic layer using MetricFlow, dbt's built-in
 # metric engine (included in dbt-core 1.6+, no extra package needed).
 #
 # A semantic model is a structured description of ONE physical table that tells
@@ -53,7 +53,7 @@ version: 2
 #   measures    → what can we SUM / COUNT / AVERAGE
 #
 # MetricFlow reads these definitions and generates optimised SQL at query time.
-# The same measure can be sliced by any compatible dimension — no new SQL model
+# The same measure can be sliced by any compatible dimension, no new SQL model
 # required:
 #
 #   mf query --metrics ticket_revenue --group-by sm_customers__loyalty_tier
@@ -79,8 +79,8 @@ version: 2
 #
 # This means: any metric from sm_visits, sm_ticket_sales, sm_pos_sales, or
 # sm_haunted_tickets can be sliced by ANY dimension from sm_customers or
-# sm_ticket_types — including dimensions that don't physically exist in the
-# fact table — without writing a JOIN.
+# sm_ticket_types, including dimensions that don't physically exist in the
+# fact table, without writing a JOIN.
 #
 # ── WHAT STAYS IN agg_* MODELS ───────────────────────────────────────────────
 #
@@ -106,7 +106,7 @@ version: 2
 #   mf list metrics
 #   mf list dimensions --metrics ticket_revenue
 #
-# dbt Cloud Semantic Layer API:
+# dbt platform Semantic Layer API:
 #   POST /api/v1/sl/graphql
 #   { query MetricQuery { metrics(... ) { ... } } }
 #

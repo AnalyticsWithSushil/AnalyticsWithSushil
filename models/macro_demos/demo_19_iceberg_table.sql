@@ -35,7 +35,7 @@
       "External volume 'MY_ICEBERG_VOLUME' does not exist."
 
   -------------------------------------------------------------------------
-  The model selects a ticket-sales summary — a realistic Iceberg use case
+  The model selects a ticket-sales summary: a realistic Iceberg use case
   because Iceberg tables are suited for large, append-heavy analytical data
   that must be queryable from external engines (Spark, Trino, Athena, etc.).
 */

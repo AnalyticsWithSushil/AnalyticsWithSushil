@@ -3,12 +3,12 @@ version: 2
 # ---------------------------------------------------------------------------
 # schema_demo_28_31_variables_warehouse.yml
 # ---------------------------------------------------------------------------
-# Documents demos 28–31: dbt variables and Snowflake warehouse switching.
+# Documents demos 28-31: dbt variables and Snowflake warehouse switching.
 #
-# Demo 28 — var('lookback_days', 90): rolling window over fct_visits
-# Demo 29 — var('spend_tier_high', 300) / var('spend_tier_mid', 100): threshold-driven segmentation
-# Demo 30 — switch_warehouse / reset_warehouse: per-model compute sizing
-# Demo 31 — var('dev_row_limit', none): environment-aware row capping
+# Demo 28, var('lookback_days', 90): rolling window over fct_visits
+# Demo 29, var('spend_tier_high', 300) / var('spend_tier_mid', 100): threshold-driven segmentation
+# Demo 30, switch_warehouse / reset_warehouse: per-model compute sizing
+# Demo 31, var('dev_row_limit', none): environment-aware row capping
 #
 # Run all four:
 #   dbt build --select demo_28_var_date_window demo_29_var_spend_tiers \
@@ -144,7 +144,7 @@ models:
       to simulate the compute load that warrants a larger warehouse.
 
       spend_vs_ticket_avg exposes the delta between a visit's spend and the
-      mean for its ticket type — useful for outlier detection.
+      mean for its ticket type, useful for outlier detection.
 
       This demo is materialized as a view in this environment so the warehouse
       switching pattern stays demonstrable without relying on the failing table
@@ -213,7 +213,7 @@ models:
       giving engineers fast local previews without a separate dev seed.
 
       When dev_row_limit is none (the default), no LIMIT is appended and the
-      full dataset is returned — safe for prod.
+      full dataset is returned, safe for prod.
 
       Convention: never set dev_row_limit in dbt_project.yml.
       Set it only in developer profiles.yml or CI job step env vars.

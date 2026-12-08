@@ -16,11 +16,11 @@ models:
       Empty `promo_code` strings are coerced to NULL via `NULLIF`.
 
       This is the canonical staging model for all ticket sales. Do not join directly
-      to `raw_tickets` — always use this model or its channel-specific variants.
+      to `raw_tickets`, always use this model or its channel-specific variants.
 
       Owner: revenue@themeparkanalytics.com
     config:
-      # store_failures: true    # not yet supported at model config level in dbt-fusion
+      # store_failures: true    # not yet supported at model config level in dbt v2
       contract:
         enforced: true
     data_tests:
@@ -45,7 +45,7 @@ models:
       - name: customer_id
         description: >
           Foreign key to `stg_customer_data__customers.customer_id`. Identifies the
-          purchasing customer. Not null — all tickets in the raw source are linked to
+          purchasing customer. Not null, all tickets in the raw source are linked to
           a customer account.
         data_type: varchar
         data_tests:
@@ -54,7 +54,7 @@ models:
       - name: ticket_type
         description: >
           Product type purchased. Values: `day_pass`, `weekend_pass`, `annual_pass`,
-          `group_pass`. This is the raw value from the source — for dimension attributes
+          `group_pass`. This is the raw value from the source, for dimension attributes
           (fast pass inclusion, VIP benefits), join to `dim_ticket_types`.
         data_type: varchar
         data_tests:
@@ -139,16 +139,16 @@ models:
 
   - name: stg_sales__ticket_sales_online
     description: >
-      Staged online ticket sales — a channel-specific view of `RAW.raw_tickets` filtered
+      Staged online ticket sales, a channel-specific view of `RAW.raw_tickets` filtered
       to `purchase_channel = 'online'`. One row per online ticket sale. Grain is `sale_id`
       (which equals `ticket_id`).
 
       This model is an **input to `fct_all_ticket_sales`** via UNION ALL with
       `stg_sales__ticket_sales_physical`. It is not intended for direct consumption in
-      BI tools — use `fct_all_ticket_sales` instead.
+      BI tools, use `fct_all_ticket_sales` instead.
 
       Caveats: `purchase_timestamp` and `visit_hour` are always NULL (not captured for
-      online sales). `payment_method` is hardcoded to `'credit_card'` as a proxy — the
+      online sales). `payment_method` is hardcoded to `'credit_card'` as a proxy, the
       raw source does not carry payment method for online purchases.
 
       Owner: revenue@themeparkanalytics.com
@@ -191,7 +191,7 @@ models:
 
       - name: purchase_timestamp
         description: >
-          Timestamp of the online purchase. **Always NULL** — precise purchase time is
+          Timestamp of the online purchase. **Always NULL**, precise purchase time is
           not captured in the raw source for online transactions.
 
       - name: ticket_price
@@ -212,12 +212,12 @@ models:
 
       - name: visit_hour
         description: >
-          Hour of the park visit (0–23). **Always NULL** for online sales — not captured
+          Hour of the park visit (0-23). **Always NULL** for online sales, not captured
           in the source. Populated for physical sales where time-of-day is available.
 
       - name: payment_method
         description: >
-          Payment method used. Hardcoded to `'credit_card'` for all online sales — the
+          Payment method used. Hardcoded to `'credit_card'` for all online sales, the
           raw source does not record payment method for this channel. Do not use for
           payment method analysis without filtering to physical sales.
         data_tests:
@@ -236,17 +236,17 @@ models:
 
   - name: stg_sales__ticket_sales_physical
     description: >
-      Staged physical-channel ticket sales — a channel-specific view of `RAW.raw_tickets`
+      Staged physical-channel ticket sales, a channel-specific view of `RAW.raw_tickets`
       filtered to `purchase_channel != 'online'` (covers `in_park`, `kiosk`, `phone`).
       One row per physical ticket sale. Grain is `sale_id` (which equals `ticket_id`).
 
       This model is an **input to `fct_all_ticket_sales`** via UNION ALL with
-      `stg_sales__ticket_sales_online`. It is not intended for direct BI consumption —
+      `stg_sales__ticket_sales_online`. It is not intended for direct BI consumption,
       use `fct_all_ticket_sales` instead.
 
       Caveats: `purchase_timestamp` and `visit_hour` are always NULL (not captured for
       physical sales in the current source). `payment_method` is hardcoded to `'cash'`
-      as a proxy — the raw source does not carry payment method for physical transactions.
+      as a proxy, the raw source does not carry payment method for physical transactions.
 
       Owner: revenue@themeparkanalytics.com
     data_tests:
@@ -290,7 +290,7 @@ models:
 
       - name: purchase_timestamp
         description: >
-          Timestamp of the physical purchase. **Always NULL** — precise purchase time is
+          Timestamp of the physical purchase. **Always NULL**, precise purchase time is
           not captured in the raw source for physical transactions.
 
       - name: ticket_price
@@ -309,12 +309,12 @@ models:
 
       - name: visit_hour
         description: >
-          Hour of the park visit (0–23). **Always NULL** in the current data — physical
+          Hour of the park visit (0-23). **Always NULL** in the current data, physical
           transaction records do not include time-of-day in this source version.
 
       - name: payment_method
         description: >
-          Payment method used. Hardcoded to `'cash'` for all physical sales — the raw
+          Payment method used. Hardcoded to `'cash'` for all physical sales, the raw
           source does not record payment method for this channel. Do not use for payment
           method analysis.
         data_tests:
@@ -340,7 +340,7 @@ models:
 
       Sourced from `RAW.raw_sales_transactions`. Types are cast; no business logic is
       applied beyond renaming and type casting. This model represents all in-park spending
-      that occurs **after** park entry — it does not include ticket purchases (see
+      that occurs **after** park entry, it does not include ticket purchases (see
       `stg_sales__tickets`).
 
       Use `total_amount` as the primary in-park spend measure. For combined visit spend
@@ -383,7 +383,7 @@ models:
       - name: item_name
         description: >
           Name of the product or item sold (e.g. 'Churro', 'Park T-Shirt', 'Photo Package').
-          Free-text from the POS system — not normalised or deduplicated.
+          Free-text from the POS system, not normalised or deduplicated.
         data_tests:
           - not_null
 
@@ -397,7 +397,7 @@ models:
       - name: unit_price
         description: >
           Price per single unit at the time of sale, cast to `numeric(10,2)`.
-          This is the price that was charged, not a catalogue price — may reflect
+          This is the price that was charged, not a catalogue price, may reflect
           promotional pricing.
         data_tests:
 
@@ -406,7 +406,7 @@ models:
       - name: total_amount
         description: >
           Total line item value: `quantity × unit_price`, cast to `numeric(10,2)`.
-          Additive measure — safe to SUM across any dimension.
+          Additive measure, safe to SUM across any dimension.
           This is the **primary in-park spend measure**.
         data_tests:
           - not_null

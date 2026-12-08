@@ -35,7 +35,7 @@ models:
       tags: ['macro_demo', 'demo_17', 'custom_materialization']
     columns:
       - name: ticket_id
-        description: Primary key — uniquely identifies each visit ticket
+        description: Primary key, uniquely identifies each visit ticket
         data_tests:
           - not_null
           - unique
@@ -58,13 +58,13 @@ models:
       - name: total_visit_spend
         description: ticket_price + in_park_spend
       - name: avg_rating
-        description: Customer satisfaction rating (1–5)
+        description: Customer satisfaction rating (1-5)
 
   - name: demo_18_event_table
     description: >
       Tests the custom event_table materialization.
       Creates a Snowflake EVENT TABLE with 7-day data retention.
-      Event tables are schema-only DDL objects — rows are populated by
+      Event tables are schema-only DDL objects, rows are populated by
       Snowflake's telemetry routing (logs, traces, spans), not via user DML.
       No column tests are applicable because no rows are inserted by dbt.
     config:
@@ -77,7 +77,7 @@ models:
       Creates a Snowflake-managed ICEBERG TABLE backed by an external volume.
       PREREQUISITE: external volume 'my_iceberg_volume' must be created by a
       Snowflake admin before this model can run. See model file for DDL.
-      Holds ticket sales data — a realistic Iceberg use case for large
+      Holds ticket sales data, a realistic Iceberg use case for large
       analytical datasets queryable from external engines.
     config:
       materialized: iceberg_table

@@ -26,7 +26,7 @@
     unique_key here is the PARTITION boundary, not a row-level PK.
     All rows sharing a visit_date value are deleted and rewritten together.
     Do NOT set unique_key to a high-cardinality column (e.g. ticket_id)
-    — that triggers one DELETE per row, which is as expensive as a full merge.
+    that triggers one DELETE per row, which is as expensive as a full merge.
 
   LOOK-BACK WINDOW (max(visit_date) - 3 days):
     Source data for T-1 and T-2 may arrive up to 3 days late.
@@ -40,7 +40,7 @@
   on_schema_change = 'sync_all_columns':
     Because each partition is deleted and fully rewritten, a new column
     added upstream will safely appear in rewritten partitions.
-    sync_all_columns is appropriate here — no historical rows are preserved
+    sync_all_columns is appropriate here: no historical rows are preserved
     between runs that could be left with NULL in the new column.
 #}
 

@@ -13,7 +13,7 @@
   Tests the custom `hybrid_table` materialization (macros/materializations/snowflake/hybrid_table.sql).
 
   Hybrid tables in Snowflake support both analytical (columnar) and
-  row-level operational workloads.  They REQUIRE a PRIMARY KEY — the
+  row-level operational workloads.  They REQUIRE a PRIMARY KEY: the
   materialization will raise a compiler error if `primary_key` is absent.
 
   Uses `ticket_id` as PK (guaranteed unique from fct_visits).

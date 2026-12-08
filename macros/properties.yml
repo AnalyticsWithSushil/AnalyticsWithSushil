@@ -46,28 +46,28 @@ macros:
 
   - name: visit_time_of_day
     description: >
-      Classifies a 0–23 visit hour into a named time slot shared across
+      Classifies a 0-23 visit hour into a named time slot shared across
       fct_all_ticket_sales and agg_house_profitability_by_time. Changing slot
       boundaries here updates all consuming models automatically.
-      Returns: 'Morning' (0–11), 'Afternoon' (12–17), 'Evening' (18–20), 'Night' (21–23).
+      Returns: 'Morning' (0-11), 'Afternoon' (12-17), 'Evening' (18-20), 'Night' (21-23).
     arguments:
       - name: hour_column
         type: string
-        description: The column or expression containing the hour of visit (integer 0–23).
+        description: The column or expression containing the hour of visit (integer 0-23).
 
   # ──────────────────────────────────────────────────────────────
-  # 01 — AUDIT / LINEAGE
+  # 01, AUDIT / LINEAGE
   # ──────────────────────────────────────────────────────────────
 
   - name: audit_columns
     description: >
       Injects four standard audit columns into any mart SELECT list, enabling
-      SOX-style pipeline traceability — every row carries the run that produced it.
+      SOX-style pipeline traceability, every row carries the run that produced it.
       Emits: dbt_updated_at, dbt_run_id, dbt_model_name, dbt_env.
     arguments: []
 
   # ──────────────────────────────────────────────────────────────
-  # 02 — INCREMENTAL FILTER
+  # 02, INCREMENTAL FILTER
   # ──────────────────────────────────────────────────────────────
 
   - name: incremental_filter
@@ -87,7 +87,7 @@ macros:
           falling back to 3 if the var is not set.
 
   # ──────────────────────────────────────────────────────────────
-  # 03 — PII MASKING
+  # 03, PII MASKING
   # ──────────────────────────────────────────────────────────────
 
   - name: mask_pii
@@ -103,19 +103,19 @@ macros:
         type: string
         description: >
           Masking strategy. Options:
-          'hash'    — SHA2-256 hex digest (default),
-          'redact'  — replaces with '***REDACTED***',
-          'partial' — keeps first 2 chars then appends '****'.
+          'hash', SHA2-256 hex digest (default),
+          'redact', replaces with '***REDACTED***',
+          'partial', keeps first 2 chars then appends '****'.
 
   # ──────────────────────────────────────────────────────────────
-  # 04 — SCHEMA EVOLUTION
+  # 04, SCHEMA EVOLUTION
   # ──────────────────────────────────────────────────────────────
 
   - name: get_columns_except
     description: >
       Fetches all columns from a relation at compile time, minus any excluded
       names. New source columns automatically appear in the next dbt run with
-      zero lag — no manual SELECT list updates required.
+      zero lag, no manual SELECT list updates required.
     arguments:
       - name: relation
         type: relation
@@ -125,14 +125,14 @@ macros:
         description: Column names to exclude (case-insensitive). Default is empty list.
 
   # ──────────────────────────────────────────────────────────────
-  # 05 — ROW ACCESS POLICY
+  # 05, ROW ACCESS POLICY
   # ──────────────────────────────────────────────────────────────
 
   - name: attach_row_access_policy
     description: >
       Post-hook macro that attaches a Snowflake row access policy to the
       built table. The policy must already exist in Snowflake before this
-      hook runs. Guarantees zero window of unauthorized access — the policy
+      hook runs. Guarantees zero window of unauthorized access, the policy
       lands atomically with the table build.
     arguments:
       - name: policy_name
@@ -143,7 +143,7 @@ macros:
         description: Column in the target table that the policy maps on.
 
   # ──────────────────────────────────────────────────────────────
-  # 06 — SURROGATE KEY
+  # 06, SURROGATE KEY
   # ──────────────────────────────────────────────────────────────
 
   - name: cross_db_surrogate_key
@@ -160,7 +160,7 @@ macros:
           with '-' as the separator before hashing.
 
   # ──────────────────────────────────────────────────────────────
-  # 07 — ZERO-DOWNTIME SWAP
+  # 07, ZERO-DOWNTIME SWAP
   # ──────────────────────────────────────────────────────────────
 
   - name: pre_swap_clone
@@ -174,7 +174,7 @@ macros:
     description: >
       Post-hook: atomically swaps a staging table into production after
       the build succeeds, then drops the backup. BI dashboards see no
-      downtime — the SWAP WITH is instantaneous from their perspective.
+      downtime, the SWAP WITH is instantaneous from their perspective.
     arguments:
       - name: staging_table
         type: string
@@ -183,31 +183,31 @@ macros:
           (e.g. this.schema ~ '.my_model_staging').
 
   # ──────────────────────────────────────────────────────────────
-  # 08 — DATA QUALITY SCORE
+  # 08, DATA QUALITY SCORE
   # ──────────────────────────────────────────────────────────────
 
   - name: data_quality_score
     description: >
-      Generates a 0–100 data quality confidence score per row based on
+      Generates a 0-100 data quality confidence score per row based on
       weighted column checks. Supported check types: 'not_null', 'positive',
-      'valid_email'. Weights are summed and normalised to a 0–100 scale.
+      'valid_email'. Weights are summed and normalised to a 0-100 scale.
     arguments:
       - name: checks
         type: list[dict]
         description: >
           List of check dicts, each with keys:
-            col    (string) — column name,
-            type   (string) — 'not_null' | 'positive' | 'valid_email',
-            weight (int)    — relative weight for this check.
+            col    (string), column name,
+            type   (string), 'not_null' | 'positive' | 'valid_email',
+            weight (int), relative weight for this check.
 
   # ──────────────────────────────────────────────────────────────
-  # 09 — CLUSTERING
+  # 09, CLUSTERING
   # ──────────────────────────────────────────────────────────────
 
   - name: apply_cluster_by
     description: >
       Post-hook macro that applies a Snowflake CLUSTER BY to the built table.
-      Only fires on Snowflake — safe to add to all models, no-ops on other
+      Only fires on Snowflake, safe to add to all models, no-ops on other
       adapters. Makes clustering version-controlled and automatic on every deploy.
     arguments:
       - name: cluster_columns
@@ -215,13 +215,13 @@ macros:
         description: Ordered list of column names to cluster on.
 
   # ──────────────────────────────────────────────────────────────
-  # 10 — FEATURE FLAG
+  # 10, FEATURE FLAG
   # ──────────────────────────────────────────────────────────────
 
   - name: feature_flag
     description: >
       Reads a boolean dbt var to toggle experimental model logic on or off.
-      Enables A/B validation of new business logic in the same model file —
+      Enables A/B validation of new business logic in the same model file,
       no separate branch, no separate model. Activate via CLI:
       dbt run --vars '{"flag_name": true}'.
     arguments:
@@ -233,7 +233,7 @@ macros:
         description: Value to use when the variable is not set (default false).
 
   # ──────────────────────────────────────────────────────────────
-  # 11 — GENERIC TESTS
+  # 11, GENERIC TESTS
   # ──────────────────────────────────────────────────────────────
 
   - name: test_valid_ticket_types
@@ -270,12 +270,12 @@ macros:
         description: Maximum allowed value (inclusive).
 
   # ──────────────────────────────────────────────────────────────
-  # 12 — DATE SPINE
+  # 12, DATE SPINE
   # ──────────────────────────────────────────────────────────────
 
   - name: generate_date_spine
     description: >
-      Generates a complete date series between two dates — cross-adapter.
+      Generates a complete date series between two dates, cross-adapter.
       Snowflake uses TABLE(GENERATOR) + DATEADD, Postgres/Redshift use
       GENERATE_SERIES, BigQuery uses GENERATE_DATE_ARRAY, DuckDB uses
       GENERATE_SERIES cast to date. Output column is always named spine_date.
@@ -288,7 +288,7 @@ macros:
         description: End date in 'YYYY-MM-DD' format (inclusive).
 
   # ──────────────────────────────────────────────────────────────
-  # 13 — QUERY TAG
+  # 13, QUERY TAG
   # ──────────────────────────────────────────────────────────────
 
   - name: apply_query_tag
@@ -311,13 +311,13 @@ macros:
     arguments: []
 
   # ──────────────────────────────────────────────────────────────
-  # 14 — SCD / SNAPSHOT HELPERS
+  # 14, SCD / SNAPSHOT HELPERS
   # ──────────────────────────────────────────────────────────────
 
   - name: read_current_snapshot
     description: >
       Returns a subquery containing only the currently-active rows from a
-      dbt snapshot (dbt_valid_to IS NULL). Keeps downstream models clean —
+      dbt snapshot (dbt_valid_to IS NULL). Keeps downstream models clean,
       they don't need to remember the SCD filter.
     arguments:
       - name: snapshot_relation
@@ -332,7 +332,7 @@ macros:
     arguments: []
 
   # ──────────────────────────────────────────────────────────────
-  # 15 — PARTITIONING
+  # 15, PARTITIONING
   # ──────────────────────────────────────────────────────────────
 
   - name: get_partition_config
@@ -340,14 +340,14 @@ macros:
       Generates adapter-appropriate partitioning config.
       BigQuery: returns a partition_by dict for use in the model config() block.
       Snowflake and others: returns the column name as a passthrough
-      (no native partitioning — use get_cluster_by_sql post-hook instead).
+      (no native partitioning, use get_cluster_by_sql post-hook instead).
     arguments:
       - name: date_column
         type: string
         description: The date column to partition on.
       - name: granularity
         type: string
-        description: Partition granularity for BigQuery — 'day', 'month', or 'year' (default 'day').
+        description: Partition granularity for BigQuery, 'day', 'month', or 'year' (default 'day').
 
   - name: get_cluster_by_sql
     description: >
@@ -360,7 +360,7 @@ macros:
         description: Ordered list of column names to cluster on.
 
   # ──────────────────────────────────────────────────────────────
-  # 16 — CONSTRAINTS
+  # 16, CONSTRAINTS
   # ──────────────────────────────────────────────────────────────
 
   - name: apply_constraints
@@ -370,7 +370,7 @@ macros:
       All statements are batched inside a single EXECUTE IMMEDIATE BEGIN...END
       block to satisfy Snowflake's single-statement API requirement.
 
-      Snowflake constraints are metadata-only — they are stored in
+      Snowflake constraints are metadata-only, they are stored in
       information_schema but never enforce writes. Pair with dbt tests for
       real enforcement. BI tools (Tableau, Power BI, Looker) read these
       constraints to auto-infer join paths.
@@ -390,13 +390,13 @@ macros:
         description: Columns that each get SET NOT NULL (default empty list).
       - name: fk_columns
         type: list[string]
-        description: FK source columns — parallel list with fk_ref_models and fk_ref_columns.
+        description: FK source columns, parallel list with fk_ref_models and fk_ref_columns.
       - name: fk_ref_models
         type: list[string]
-        description: dbt model names for FK target tables — parallel list.
+        description: dbt model names for FK target tables, parallel list.
       - name: fk_ref_columns
         type: list[string]
-        description: Column names in FK target tables — parallel list.
+        description: Column names in FK target tables, parallel list.
 
   # ──────────────────────────────────────────────────────────────
   # HELPERS
@@ -426,7 +426,7 @@ macros:
         description: The SELECT statement that populates the table.
       - name: table_type
         type: string
-        description: Snowflake table type — 'table', 'temporary', 'hybrid', 'event', or 'iceberg' (default 'table').
+        description: Snowflake table type, 'table', 'temporary', 'hybrid', 'event', or 'iceberg' (default 'table').
       - name: extra_ddl
         type: string
         description: Optional extra DDL clause inserted after the table name (e.g. CLUSTER BY ...).

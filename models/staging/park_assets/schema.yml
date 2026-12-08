@@ -12,7 +12,7 @@ models:
       This model is the canonical reference for all ride attributes used downstream
       in `int_ride_metrics`, `dim_rides`, and feedback joins.
 
-      All rides are included regardless of operational status — apply `status` filters
+      All rides are included regardless of operational status, apply `status` filters
       in consuming models as needed.
 
       Owner: operations@themeparkanalytics.com
@@ -28,7 +28,7 @@ models:
       - name: ride_name
         description: >
           Display name of the ride or attraction as shown to guests.
-          Treated as a natural key — should be unique. Duplicates trigger a stored-failure
+          Treated as a natural key, should be unique. Duplicates trigger a stored-failure
           test for operations investigation.
         data_tests:
           - not_null
@@ -48,14 +48,14 @@ models:
       - name: min_height_cm
         description: >
           Minimum rider height requirement in centimetres. **NULL** when there is no height
-          restriction — source value of 0 is converted via `NULLIF(min_height_cm, 0)`.
+          restriction, source value of 0 is converted via `NULLIF(min_height_cm, 0)`.
           Do not interpret NULL as missing data; it means unrestricted access.
 
       - name: thrill_level
         description: >
           Subjective thrill intensity assigned by the operations team.
           Values: `low`, `medium`, `high`, `extreme`. Downstream models derive a numeric
-          `fear_level` (1–5) from this column — see the `fear_level_mapping` doc block.
+          `fear_level` (1-5) from this column, see the `fear_level_mapping` doc block.
         data_tests:
           - not_null
           - accepted_values:
@@ -106,7 +106,7 @@ models:
       - name: avg_wait_minutes
         description: >
           Rolling average queue wait time in minutes as reported by operations.
-          Nullable — may be absent for rides with no queue data. Zero means no wait
+          Nullable, may be absent for rides with no queue data. Zero means no wait
           (walk-on attraction), not missing data.
 
       - name: updated_at
@@ -139,19 +139,19 @@ models:
           - not_null
 
       - name: first_name
-        description: Employee's given name. PII — restrict in shared environments.
+        description: Employee's given name. PII, restrict in shared environments.
         data_tests:
           - not_null
 
       - name: last_name
-        description: Employee's family name. PII — restrict in shared environments.
+        description: Employee's family name. PII, restrict in shared environments.
         data_tests:
           - not_null
 
       - name: full_name
         description: >
           Concatenation of `first_name || ' ' || last_name`. Derived in staging for
-          display convenience. Not unique — two employees can share a name.
+          display convenience. Not unique, two employees can share a name.
         data_tests:
           - not_null
 
@@ -170,7 +170,7 @@ models:
       - name: role
         description: >
           Job title of the employee within their department (e.g. 'Ride Operator',
-          'Supervisor', 'Team Lead'). Free-text from the HR system — not normalised.
+          'Supervisor', 'Team Lead'). Free-text from the HR system, not normalised.
 
       - name: hire_date
         description: >
@@ -182,7 +182,7 @@ models:
       - name: hourly_rate
         description: >
           Current hourly compensation rate in USD, cast to `numeric(10,2)`. Sensitive HR
-          data — restrict to HR and finance consumers. Downstream: `dim_employees.
+          data, restrict to HR and finance consumers. Downstream: `dim_employees.
           estimated_annual_salary` multiplies this by 40 hours × 52 weeks.
         data_tests:
           - not_null
@@ -203,7 +203,7 @@ models:
 
       - name: zone_assignment
         description: >
-          Primary park zone the employee is assigned to. Nullable — back-office and
+          Primary park zone the employee is assigned to. Nullable, back-office and
           management staff are not assigned to a specific zone. Used to match staffing
           coverage against ride zone demand.
 
@@ -228,7 +228,7 @@ models:
       stubbed for schema compatibility with the haunted house ticket schema.
 
       For actual transaction-level prices, use `stg_sales__tickets`. This model is a
-      dimension reference only — do not use it for revenue calculations.
+      dimension reference only, do not use it for revenue calculations.
 
       Owner: operations@themeparkanalytics.com
     columns:
@@ -253,7 +253,7 @@ models:
 
       - name: description
         description: >
-          Human-readable description of the ticket product. **Always NULL** — not available
+          Human-readable description of the ticket product. **Always NULL**, not available
           in the raw source. Stubbed for schema compatibility.
 
       - name: price
@@ -262,8 +262,8 @@ models:
 
       - name: launch_date
         description: >
-          Product launch date. **Always NULL** — not available in the raw source.
+          Product launch date. **Always NULL**, not available in the raw source.
 
       - name: house_category
         description: >
-          Haunted house category. **Always NULL** — stubbed for schema compatibility.
+          Haunted house category. **Always NULL**, stubbed for schema compatibility.

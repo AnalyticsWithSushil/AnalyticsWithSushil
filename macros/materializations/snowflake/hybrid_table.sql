@@ -9,7 +9,7 @@
         ) }}
     {%- endif -%}
 
-    {#- dbt-fusion may surface primary_key as a list even when a string is specified;
+    {#- dbt v2 may surface primary_key as a list even when a string is specified;
         normalise to a comma-separated string in both cases. -#}
     {%- if primary_key is string -%}
         {%- set pk_cols = primary_key -%}

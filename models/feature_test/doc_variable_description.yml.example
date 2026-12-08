@@ -12,5 +12,5 @@
 #   Older runtimes could surface an internal AttributeError-style failure.
 #
 # After:
-#   Newer dbt/Fusion should report a clear docs/config warning or error instead
+#   Newer dbt v2 should report a clear docs/config warning or error instead
 #   of an internal crash.

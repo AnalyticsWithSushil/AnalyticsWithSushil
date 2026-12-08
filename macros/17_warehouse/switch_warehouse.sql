@@ -18,7 +18,7 @@
     session only. Other concurrent sessions are unaffected.
     Credit billing starts on the new warehouse immediately.
 
-  USAGE (in model config — must be single-line string in dbt-fusion):
+  USAGE (in model config: must be single-line string in dbt v2):
     pre_hook="{{ switch_warehouse(var('heavy_model_warehouse', 'DBT_WH')) }}"
     post_hook="{{ reset_warehouse() }}"
 

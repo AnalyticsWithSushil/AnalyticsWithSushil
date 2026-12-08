@@ -122,7 +122,7 @@ Invocation `c307b394-e862-4558-8057-60ea5dbd7a69` failed with
 `InvalidArgument (dbt1007)`:
 
 ```text
-Compare command requires a state manifest (via --state, --defer-state, or dbt Cloud)
+Compare command requires a state manifest (via --state, --defer-state, or dbt platform)
 ```
 
 No production diff was available to render. A production comparison remains

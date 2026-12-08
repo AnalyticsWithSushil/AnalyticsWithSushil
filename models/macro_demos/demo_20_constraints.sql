@@ -18,14 +18,14 @@
     • FOREIGN KEY  → customer_id → dim_customers.customer_id
 
   WHY POST-HOOK:
-    ALTER TABLE requires the table to already exist — post_hook is the only
+    ALTER TABLE requires the table to already exist: post_hook is the only
     valid execution window. pre_hook would fail on a fresh build.
 
   SNOWFLAKE NOTE:
     All four constraint types are metadata-only. Snowflake stores them in
     information_schema but never rejects writes that violate them.
     BI tools (Tableau, Power BI, Looker) read this metadata to auto-infer
-    join paths — that is the primary value of declaring constraints.
+    join paths: that is the primary value of declaring constraints.
 
   ENFORCEMENT:
     Use dbt tests (unique, not_null, relationships) for actual data quality

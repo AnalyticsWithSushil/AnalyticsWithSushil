@@ -17,16 +17,16 @@
   WHY EPHEMERAL?
     Use ephemeral when you want to:
       • Share a reusable transformation without persisting intermediate data.
-      • Keep the warehouse clean — zero extra objects created.
+      • Keep the warehouse clean: zero extra objects created.
       • Avoid the overhead of a separate query execution step.
 
   TRADE-OFFS:
     ✗  Cannot be queried directly in Snowflake (no physical object exists).
-    ✗  SQL is duplicated in every consumer — avoid for very large/expensive
+    ✗  SQL is duplicated in every consumer: avoid for very large/expensive
        transformations that are referenced by many downstream models
        (use a view or table instead to materialise once).
     ✓  Zero storage cost.
-    ✓  Simplifies DAG — intermediate nodes are collapsed into consumers.
+    ✓  Simplifies DAG: intermediate nodes are collapsed into consumers.
 
   THIS MODEL:
     Enriches raw sales transactions with:
@@ -34,7 +34,7 @@
       - Revenue category          (Food & Bev, Merchandise, Ticket, Other)
       - A Boolean flag for high-value transactions (>= $100)
     The enriched CTE is inlined into demo_26_ephemeral_consumer at
-    compile time — run `dbt compile -s demo_26_ephemeral_consumer`
+    compile time: run `dbt compile -s demo_26_ephemeral_consumer`
     and inspect target/compiled/ to see the injected SQL.
 #}
 

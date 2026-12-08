@@ -53,7 +53,7 @@ models:
 
       - name: rating
         description: >
-          Overall satisfaction score submitted by the guest. Integer scale 1–5:
+          Overall satisfaction score submitted by the guest. Integer scale 1-5:
           1 = very dissatisfied, 3 = neutral, 5 = very satisfied.
           This is the canonical satisfaction metric used across all downstream models.
         data_tests:
@@ -75,7 +75,7 @@ models:
 
       - name: sentiment
         description: >
-          Pre-classified sentiment label from the source system — applied independently
+          Pre-classified sentiment label from the source system, applied independently
           of the `rating` value (may occasionally differ from `rating_category`).
           Values: `positive`, `neutral`, `negative`.
           For a data-derived sentiment classification, use `rating_category` instead.
@@ -87,13 +87,13 @@ models:
 
       - name: comments
         description: >
-          Free-text comment submitted by the guest. Nullable — not all submissions
+          Free-text comment submitted by the guest. Nullable, not all submissions
           include a written comment. Do not use for automated sentiment analysis
           without applying PII screening first (names may appear in free text).
 
       - name: submitted_at
         description: >
-          UTC timestamp when the feedback was submitted. Distinct from `visit_date` —
+          UTC timestamp when the feedback was submitted. Distinct from `visit_date`,
           guests typically submit feedback days after their visit.
         data_tests:
           - not_null
@@ -147,7 +147,7 @@ models:
 
       - name: sale_id
         description: >
-          Foreign key to the ticket sale associated with this visit. **Always NULL** —
+          Foreign key to the ticket sale associated with this visit. **Always NULL**,
           the raw feedback source does not link submissions to specific ticket sales.
           Stubbed for haunted house schema compatibility.
 
@@ -162,40 +162,40 @@ models:
 
       - name: ticket_price
         description: >
-          Price paid for the haunted house ticket. **Always NULL** — ticket price is
+          Price paid for the haunted house ticket. **Always NULL**, ticket price is
           not stored in the feedback source. See `stg_external_haunted__haunted_house_tickets`
           for ticket pricing data.
 
       - name: includes_vip_benefits
         description: >
-          Whether the ticket included VIP benefits. **Always NULL** — not available in
+          Whether the ticket included VIP benefits. **Always NULL**, not available in
           the feedback source. Stubbed for schema compatibility.
 
       - name: includes_fast_pass
         description: >
-          Whether the ticket included Fast Pass access. **Always NULL** — not available in
+          Whether the ticket included Fast Pass access. **Always NULL**, not available in
           the feedback source. Stubbed for schema compatibility.
 
       - name: visitor_type
         description: >
           Category proxy for visitor type, sourced from `raw_feedback.category`
-          (e.g. 'ride', 'food', 'general'). This is an approximation — no direct
+          (e.g. 'ride', 'food', 'general'). This is an approximation, no direct
           visitor classification is recorded in the raw source.
 
       - name: customer_age
         description: >
-          Age of the visiting customer. **Always NULL** — not captured in the feedback
+          Age of the visiting customer. **Always NULL**, not captured in the feedback
           source. Stubbed for `agg_customer_spending_profile` schema compatibility
           (that model is currently disabled).
 
       - name: customer_gender
         description: >
-          Gender of the visiting customer. **Always NULL** — not captured in the feedback
+          Gender of the visiting customer. **Always NULL**, not captured in the feedback
           source. Stubbed for `agg_customer_spending_profile` schema compatibility.
 
       - name: satisfaction_rating
         description: >
-          Guest satisfaction score on a 1–5 scale, sourced from `raw_feedback.rating`
+          Guest satisfaction score on a 1-5 scale, sourced from `raw_feedback.rating`
           cast to integer. This is the primary satisfaction measure for all haunted house
           analytics. Equivalent to `stg_feedback__visitor_feedback.rating`.
         data_tests:
@@ -221,6 +221,6 @@ models:
 
       - name: visit_hour
         description: >
-          Hour of the haunted house visit (0–23). **Always NULL** — time-of-day is not
+          Hour of the haunted house visit (0-23). **Always NULL**, time-of-day is not
           captured in the raw feedback source. Stubbed for `agg_house_profitability_by_time`
           schema compatibility (that model will show NULL-grouped rows when this is absent).

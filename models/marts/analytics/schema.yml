@@ -23,7 +23,7 @@ models:
       - name: month_name
         description: Month name (e.g. 'January', 'October'). From `dim_dates`.
       - name: quarter
-        description: Calendar quarter (1–4). From `dim_dates`.
+        description: Calendar quarter (1-4). From `dim_dates`.
       - name: year
         description: Calendar year (e.g. 2024). From `dim_dates`.
       - name: is_weekend

@@ -4,12 +4,12 @@
   Pre/post-hook pair that writes a structured audit record to
   SF_TEST.AUDIT.DBT_RUN_LOG for every model that uses them.
 
-  log_model_start()  — pre-hook
+  log_model_start(): pre-hook
     1. Creates the AUDIT schema if it does not exist.
     2. Creates DBT_RUN_LOG if it does not exist.
     3. Inserts a row with status = 'running' and started_at = now.
 
-  log_model_end()  — post-hook
+  log_model_end(): post-hook
     Updates that row with:
       status          = 'success'
       completed_at    = CURRENT_TIMESTAMP()
@@ -20,25 +20,25 @@
     - Compliance: regulators ask "when was this dataset last refreshed?"
     - SLA monitoring: detect models drifting over their time budget
     - Debugging: know exactly which dbt run produced the data a BI tool
-      is showing — cross-reference with SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY
+      is showing: cross-reference with SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY
 
   AUDIT LOG TABLE SCHEMA (SF_TEST.AUDIT.DBT_RUN_LOG):
-    run_id          — dbt invocation_id (same for all models in one `dbt run`)
-    model_name      — this.name
-    target_schema   — fully qualified schema (database.schema)
-    target_env      — dev / uat / prod
-    started_at      — pre-hook timestamp (TIMESTAMP_NTZ, UTC)
-    completed_at    — post-hook timestamp (TIMESTAMP_NTZ, UTC)
-    status          — 'running' → 'success'
-    rows_loaded     — row count of the built table
-    elapsed_seconds — wall-clock seconds for the model build
+    run_id: dbt invocation_id (same for all models in one `dbt run`)
+    model_name: this.name
+    target_schema: fully qualified schema (database.schema)
+    target_env: dev / uat / prod
+    started_at: pre-hook timestamp (TIMESTAMP_NTZ, UTC)
+    completed_at: post-hook timestamp (TIMESTAMP_NTZ, UTC)
+    status: 'running' → 'success'
+    rows_loaded: row count of the built table
+    elapsed_seconds: wall-clock seconds for the model build
 
   MULTI-STATEMENT NOTE:
     Snowflake rejects multi-statement API calls by default. Each macro
     wraps its statements in a single EXECUTE IMMEDIATE $$ BEGIN...END; $$
-    block — exactly one SQL call per hook.
+    block: exactly one SQL call per hook.
 
-  USAGE (in model config — must be single-line string in dbt-fusion):
+  USAGE (in model config: must be single-line string in dbt v2):
     pre_hook="{{ log_model_start() }}"
     post_hook="{{ log_model_end() }}"
 

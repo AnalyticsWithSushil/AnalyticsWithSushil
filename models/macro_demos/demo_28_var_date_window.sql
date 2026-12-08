@@ -22,7 +22,7 @@
       dbt run --vars '{"lookback_days": 365}' --select demo_28_var_date_window
 
   WHY VAR NOT HARDCODE:
-    Hardcoding the date means a code change — and a review cycle — every time
+    Hardcoding the date means a code change, and a review cycle, every time
     the reporting window changes. A var externalises the business decision so
     analysts can self-serve without touching model SQL.
 

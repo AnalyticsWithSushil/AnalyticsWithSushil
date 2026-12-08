@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sushil6666/AnalyticsWithSushil/stargazers"><img src="https://img.shields.io/github/stars/sushil6666/AnalyticsWithSushil?style=for-the-badge&color=F97316" alt="GitHub stars" /></a>
-  <a href="https://github.com/sushil6666/AnalyticsWithSushil/network/members"><img src="https://img.shields.io/github/forks/sushil6666/AnalyticsWithSushil?style=for-the-badge&color=22C55E" alt="GitHub forks" /></a>
-  <a href="https://github.com/sushil6666/AnalyticsWithSushil/issues"><img src="https://img.shields.io/github/issues/sushil6666/AnalyticsWithSushil?style=for-the-badge&color=EF4444" alt="GitHub issues" /></a>
-  <a href="https://github.com/sushil6666/AnalyticsWithSushil/pulls"><img src="https://img.shields.io/github/issues-pr/sushil6666/AnalyticsWithSushil?style=for-the-badge&color=8B5CF6" alt="GitHub pull requests" /></a>
+  <a href="https://github.com/AnalyticsWithSushil/AnalyticsWithSushil/stargazers"><img src="https://img.shields.io/github/stars/AnalyticsWithSushil/AnalyticsWithSushil?style=for-the-badge&color=F97316" alt="GitHub stars" /></a>
+  <a href="https://github.com/AnalyticsWithSushil/AnalyticsWithSushil/network/members"><img src="https://img.shields.io/github/forks/AnalyticsWithSushil/AnalyticsWithSushil?style=for-the-badge&color=22C55E" alt="GitHub forks" /></a>
+  <a href="https://github.com/AnalyticsWithSushil/AnalyticsWithSushil/issues"><img src="https://img.shields.io/github/issues/AnalyticsWithSushil/AnalyticsWithSushil?style=for-the-badge&color=EF4444" alt="GitHub issues" /></a>
+  <a href="https://github.com/AnalyticsWithSushil/AnalyticsWithSushil/pulls"><img src="https://img.shields.io/github/issues-pr/AnalyticsWithSushil/AnalyticsWithSushil?style=for-the-badge&color=8B5CF6" alt="GitHub pull requests" /></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-8B5CF6?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
@@ -319,7 +319,7 @@ AnalyticsWithSushil/
 Clone the repository:
 
 ```bash
-git clone https://github.com/sushil6666/AnalyticsWithSushil.git
+git clone https://github.com/AnalyticsWithSushil/AnalyticsWithSushil.git
 cd AnalyticsWithSushil
 ```
 
@@ -450,7 +450,7 @@ engineering patterns, feel free to reach out using any of the channels below.
   <a href="mailto:analyticswithsushil@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
   <a href="https://www.linkedin.com/in/sushil-behera/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="https://www.analyticswithsushil.com"><img src="https://img.shields.io/badge/Website-8B5CF6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
-  <a href="https://github.com/sushil6666/AnalyticsWithSushil"><img src="https://img.shields.io/badge/Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
+  <a href="https://github.com/AnalyticsWithSushil/AnalyticsWithSushil"><img src="https://img.shields.io/badge/Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
 </p>
 
 | | |
@@ -458,7 +458,7 @@ engineering patterns, feel free to reach out using any of the channels below.
 | ✉️ Email | [analyticswithsushil@gmail.com](mailto:analyticswithsushil@gmail.com) |
 | 🌐 Website | [analyticswithsushil.com](https://www.analyticswithsushil.com) |
 | 💼 LinkedIn | [sushil-behera](https://www.linkedin.com/in/sushil-behera/) |
-| 💻 Repository | [AnalyticsWithSushil](https://github.com/sushil6666/AnalyticsWithSushil) |
+| 💻 Repository | [AnalyticsWithSushil](https://github.com/AnalyticsWithSushil/AnalyticsWithSushil) |
 
 ## 📄 License
 

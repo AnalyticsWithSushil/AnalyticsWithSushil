@@ -2,7 +2,7 @@
 
     {%- set _model_sql = sql -%}
 
-    {#- Event tables are schema-only objects — no AS SELECT. They receive rows
+    {#- Event tables are schema-only objects: no AS SELECT. They receive rows
         via system-level event routing, not user DML. This materialization
         creates (or replaces) the event table and is intentionally idempotent. -#}
 

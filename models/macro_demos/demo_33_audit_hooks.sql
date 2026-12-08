@@ -21,7 +21,7 @@
                    Updates that row: status='success', rows_loaded=COUNT(*),
                    completed_at=now, elapsed_seconds=wall-clock duration.
 
-  BUSINESS CONTEXT — why this model needs audit logs:
+  BUSINESS CONTEXT: why this model needs audit logs:
     Customer LTV (lifetime value) feeds the CRM, loyalty tier engine, and
     the VIP upgrade recommendation in upsell_opportunity. Finance, CRM, and
     ops all depend on it being fresh. The audit log answers:

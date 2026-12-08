@@ -6,7 +6,7 @@ version: 2
 # Documents demo_20_constraints and pairs every DDL constraint declared in
 # the post_hook with a matching dbt test so data quality is actually enforced.
 #
-# NOTE on meta: dbt-fusion (2.x) does not support the `meta` key at model
+# NOTE on meta: dbt v2 (2.x) does not support the `meta` key at model
 # level in schema.yml. Constraint intent is documented in column descriptions
 # and in the model file's post_hook config instead.
 # ---------------------------------------------------------------------------
@@ -19,7 +19,7 @@ models:
       Selects a clean visit fact from fct_visits and applies Snowflake DDL
       constraints (PRIMARY KEY, UNIQUE, NOT NULL, FOREIGN KEY) via ALTER TABLE
       after the table is materialised.
-      Constraints are Snowflake metadata-only — not enforced at write time.
+      Constraints are Snowflake metadata-only, not enforced at write time.
       Enforcement is handled by the dbt tests defined below.
     config:
       materialized: table
@@ -28,13 +28,13 @@ models:
     columns:
 
       - name: sale_id
-        description: Surrogate primary key — uniquely identifies each ticket sale record.
+        description: Surrogate primary key, uniquely identifies each ticket sale record.
         data_tests:
           - not_null          # enforces the NOT NULL DDL constraint
           - unique            # enforces the PRIMARY KEY uniqueness intent
 
       - name: ticket_id
-        description: Source ticket identifier — one sale per ticket.
+        description: Source ticket identifier, one sale per ticket.
         data_tests:
           - not_null
           - unique            # enforces the UNIQUE DDL constraint
@@ -71,4 +71,4 @@ models:
         description: ticket_price + in_park_spend.
 
       - name: avg_rating
-        description: Customer satisfaction rating (1–5).
+        description: Customer satisfaction rating (1-5).

@@ -13,5 +13,5 @@
 #   Older runtimes could surface IndexError-style failures.
 #
 # After:
-#   Newer dbt/Fusion should raise a clear semantic dependency / compilation
+#   Newer dbt v2 should raise a clear semantic dependency / compilation
 #   error saying the model is missing or disabled.

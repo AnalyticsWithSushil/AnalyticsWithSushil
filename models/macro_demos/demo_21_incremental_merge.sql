@@ -18,7 +18,7 @@
 
   - INSERT: new sales not yet in the target
   - UPDATE: only the four price/discount columns, preserving created_at
-  - DELETE: none — hard deletes from source are not reflected
+  - DELETE: none: hard deletes from source are not reflected
 
   WATERMARK COLUMN: updated_at
     updated_at changes whenever ticket_price or discount_percent changes
@@ -42,7 +42,7 @@
     Limits the scan of the EXISTING target table during the MERGE.
     DBT_INTERNAL_DEST is the alias dbt assigns to the target table.
     Without this, Snowflake must scan all historical rows to find matches.
-    Set to 90 days — tune to the max realistic age of an updated row.
+    Set to 90 days: tune to the max realistic age of an updated row.
 #}
 
 with source as (

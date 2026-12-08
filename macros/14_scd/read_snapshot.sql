@@ -1,7 +1,7 @@
 {#
   read_current_snapshot(snapshot_relation)
   Returns only the currently-active rows from a dbt snapshot (dbt_valid_to IS NULL).
-  Keeps downstream models clean — they don't need to remember the SCD filter.
+  Keeps downstream models clean: they don't need to remember the SCD filter.
   Usage: FROM {{ read_current_snapshot(ref('snp_customers')) }}
 
   scd_metadata_columns()

@@ -4,7 +4,7 @@
 ) }}
 
 {#
-  Row Access Policy demo — attach_row_access_policy() shown below but requires
+  Row Access Policy demo: attach_row_access_policy() shown below but requires
   the policy to be pre-created by a Snowflake admin before the post_hook runs.
 
   To activate once 'haunt_zone_policy' exists in your Snowflake account:

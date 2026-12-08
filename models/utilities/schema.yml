@@ -18,7 +18,7 @@ models:
         - `is_halloween`: TRUE only on October 31 of any year
         - `days_to_halloween`: positive = days until Oct 31 of the SAME year,
           negative = days since Oct 31 of the same year
-        - `business_season`: seasonal bucket used across all analytics models —
+        - `business_season`: seasonal bucket used across all analytics models,
           see `{{ doc('business_season_definition') }}`
 
       Owner: analytics@themeparkanalytics.com
@@ -33,14 +33,14 @@ models:
 
       - name: year
         description: >
-          Four-digit calendar year (e.g. 2024). Alias of `year_number` — both columns
+          Four-digit calendar year (e.g. 2024). Alias of `year_number`, both columns
           carry the same value.
         data_tests:
           - not_null
 
       - name: year_number
         description: >
-          Four-digit calendar year (e.g. 2024). Duplicate of `year` — included for
+          Four-digit calendar year (e.g. 2024). Duplicate of `year`, included for
           naming consistency with other date dimension conventions.
         data_tests:
           - not_null
@@ -54,12 +54,12 @@ models:
       - name: month_name
         description: >
           Calendar month as a short name (e.g. 'Jan', 'Oct'). Sourced from Snowflake's
-          `MONTHNAME()` function — format is the three-letter abbreviation.
+          `MONTHNAME()` function, format is the three-letter abbreviation.
         data_tests:
           - not_null
 
       - name: day_number
-        description: Day of the month as an integer (1–31).
+        description: Day of the month as an integer (1-31).
         data_tests:
           - not_null
 
@@ -73,12 +73,12 @@ models:
       - name: day_of_week
         description: >
           Day of the week as a short name (e.g. 'Mon', 'Sun'). Sourced from Snowflake's
-          `DAYNAME()` function — three-letter abbreviation.
+          `DAYNAME()` function, three-letter abbreviation.
         data_tests:
           - not_null
 
       - name: quarter
-        description: Calendar quarter as an integer (1–4).
+        description: Calendar quarter as an integer (1-4).
         data_tests:
           - not_null
 
@@ -86,7 +86,7 @@ models:
         description: >
           Boolean. TRUE for Saturday (`day_of_week_number = 6`) and Sunday
           (`day_of_week_number = 0`). Weekend days typically see higher visit volumes
-          — use this flag for weekend vs. weekday analysis.
+          use this flag for weekend vs. weekday analysis.
         data_tests:
           - not_null
 
@@ -107,7 +107,7 @@ models:
             - Negative: days elapsed since Oct 31 (e.g. Nov 7 → -7)
 
           Used in `agg_halloween_spending` to bucket visits by proximity to Halloween.
-          Note: for dates in Nov–Dec, the reference is Oct 31 of the same year, so
+          Note: for dates in Nov-Dec, the reference is Oct 31 of the same year, so
           post-Halloween values in November are small negatives.
         data_tests:
           - not_null
@@ -130,7 +130,7 @@ models:
       when using dbt's semantic layer / metrics definitions. It shares the same date
       range as `dim_dates` (`var('date_spine_start')` to `var('date_spine_end')`).
 
-      Do not use this model for general analytics queries — use `dim_dates` instead,
+      Do not use this model for general analytics queries, use `dim_dates` instead,
       which carries the full set of calendar attributes needed by this project.
 
       Owner: analytics@themeparkanalytics.com

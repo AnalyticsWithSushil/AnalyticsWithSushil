@@ -11,4 +11,4 @@ from {{ ref('demo_39_cycle_b') }}
 --   Older runtimes could raise a built-in RuntimeError.
 --
 -- After:
---   Newer dbt/Fusion should raise a clear dbt-native cycle/compilation error.
+--   Newer dbt v2 should raise a clear dbt-native cycle/compilation error.

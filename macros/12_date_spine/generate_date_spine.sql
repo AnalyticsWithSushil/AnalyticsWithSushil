@@ -1,6 +1,6 @@
 {#
   generate_date_spine(start_date, end_date)
-  Generates a complete date series between two dates — cross-adapter.
+  Generates a complete date series between two dates: cross-adapter.
   Snowflake  → TABLE(GENERATOR) + DATEADD
   Postgres   → GENERATE_SERIES
   BigQuery   → UNNEST(GENERATE_DATE_ARRAY)

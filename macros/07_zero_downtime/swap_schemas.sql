@@ -1,7 +1,7 @@
 {#
   swap_schemas(candidate_schema, prod_schema, database, keep_backup)
 
-  WAP "Publish" step — promotes the candidate schema into prod via schema renames.
+  WAP "Publish" step: promotes the candidate schema into prod via schema renames.
   All three operations are metadata-only in Snowflake (no data movement), so the
   window where prod is unavailable is milliseconds.
 

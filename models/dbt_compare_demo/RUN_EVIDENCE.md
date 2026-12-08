@@ -49,7 +49,7 @@ Failures: 0
 Elapsed time: 24.51 seconds
 ```
 
-A dbt Cloud CI build also completed successfully in an isolated comparison
+A dbt platform CI build also completed successfully in an isolated comparison
 schema before the compare step.
 
 ## Compare command

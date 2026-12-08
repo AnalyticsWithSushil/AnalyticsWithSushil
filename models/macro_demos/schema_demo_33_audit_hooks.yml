@@ -6,8 +6,8 @@ version: 2
 # Documents the pre-hook + post-hook audit logging pattern (demo_33).
 #
 # Macro pair: macros/19_audit/run_audit.sql
-#   log_model_start() — pre-hook:  writes 'running' record to DBT_RUN_LOG
-#   log_model_end()   — post-hook: updates record to 'success' + row count
+#   log_model_start(), pre-hook:  writes 'running' record to DBT_RUN_LOG
+#   log_model_end(), post-hook: updates record to 'success' + row count
 #
 # Audit log lives at: SF_TEST.AUDIT.DBT_RUN_LOG
 #
@@ -35,21 +35,21 @@ models:
         Customer LTV feeds the CRM, loyalty tier engine, and VIP upsell
         recommendation. Finance, CRM, and ops all depend on it being fresh.
         The audit log answers: "Is the LTV data from today's run or yesterday's?"
-        and "How long did the build take — within SLA?"
+        and "How long did the build take, within SLA?"
 
       **dbt_run_id column:** stamped on every output row so a BI consumer can
         cross-reference the row's lineage back to DBT_RUN_LOG and then into
         SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY.
 
       **Audit log schema (SF_TEST.AUDIT.DBT_RUN_LOG):**
-        run_id          — dbt invocation_id (same for all models in one `dbt run`)
-        model_name      — model that wrote the record
-        target_env      — dev / uat / prod
-        status          — 'running' → 'success'
-        started_at      — pre-hook timestamp (UTC)
-        completed_at    — post-hook timestamp (UTC)
-        rows_loaded     — COUNT(*) of the built table
-        elapsed_seconds — wall-clock seconds for the full model build
+        run_id, dbt invocation_id (same for all models in one `dbt run`)
+        model_name, model that wrote the record
+        target_env, dev / uat / prod
+        status, 'running' → 'success'
+        started_at, pre-hook timestamp (UTC)
+        completed_at, post-hook timestamp (UTC)
+        rows_loaded, COUNT(*) of the built table
+        elapsed_seconds, wall-clock seconds for the full model build
     config:
       materialized: table
       tags: ['macro_demo', 'demo_33', 'pre_hook', 'post_hook', 'audit']

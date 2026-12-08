@@ -4,7 +4,7 @@
 ) }}
 
 {#
-  Demonstrates get_columns_except() — dynamically selects all columns from the source
+  Demonstrates get_columns_except(): dynamically selects all columns from the source
   relation minus any internal/load columns. The macro calls adapter.get_columns_in_relation()
   at compile time so dbt resolves the column list from the live schema.
   NOTE: requires the upstream model to exist before this one compiles.

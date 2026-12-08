@@ -5,18 +5,18 @@
 
 {#
   ──────────────────────────────────────────────────────────────────────
-  Write-Audit-Publish (WAP) — zero-downtime schema-level deployment
+  Write-Audit-Publish (WAP): zero-downtime schema-level deployment
   ──────────────────────────────────────────────────────────────────────
 
   PATTERN OVERVIEW
   ┌──────────────────────────────────────────────────────────┐
-  │  Step 1 — WRITE    dbt run  --target candidate           │
+  │  Step 1: WRITE    dbt run  --target candidate           │
   │           Builds all models into DBT_BATCH_CANDIDATE     │
   │                                                          │
-  │  Step 2 — AUDIT    dbt test --target candidate           │
+  │  Step 2: AUDIT    dbt test --target candidate           │
   │           Runs every test against the candidate data     │
   │                                                          │
-  │  Step 3 — PUBLISH  dbt run-operation swap_schemas \      │
+  │  Step 3: PUBLISH  dbt run-operation swap_schemas \      │
   │             --args '{"candidate_schema":                 │
   │                       "DBT_BATCH_CANDIDATE",             │
   │                       "prod_schema": "DBT_BATCH_PROD"}'  │
@@ -31,7 +31,7 @@
     3. RENAME       DBT_BATCH_CANDIDATE  → DBT_BATCH_PROD          ← publish
     4. DROP SCHEMA  DBT_BATCH_PROD_BACKUP  (unless keep_backup=true)
 
-  All three renames are Snowflake metadata operations — no data is copied.
+  All three renames are Snowflake metadata operations: no data is copied.
 
   ALTERNATIVE: table-level swap (per-model hooks, macros/07_zero_downtime/zero_downtime_swap.sql)
     config(

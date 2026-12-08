@@ -88,7 +88,7 @@ Say:
 dbt compare --select dbt_v2_static_analysis_daily_quality+ --defer --vars '{"dbt_compare_demo_mode":"ten_percent_uplift"}'
 ```
 
-Run this in dbt Cloud CI with staging configured as the deferring environment.
+Run this in dbt platform CI with staging configured as the deferring environment.
 The validated compare step completed successfully in eight seconds.
 
 ## Step 6. Show the result
@@ -155,7 +155,7 @@ dbt build --select +dbt_v2_static_analysis_daily_quality+
 
 ### Compare says a state manifest is required
 
-Run in a dbt Cloud CI job with a deferring environment, or provide a saved
+Run in a dbt platform CI job with a deferring environment, or provide a saved
 manifest with `--state` or `--defer-state`.
 
 ### The development relation is missing

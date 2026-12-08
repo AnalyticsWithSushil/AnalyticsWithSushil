@@ -13,7 +13,7 @@ models:
       are set to NULL and documented below.
 
       This is the **single source of truth** for customer identity and membership attributes.
-      Do not join directly to the raw source — always use this staging model.
+      Do not join directly to the raw source, always use this staging model.
 
       PII note: `email` and `phone` are present. Apply row-level security or masking
       before exposing in shared BI environments.
@@ -21,21 +21,21 @@ models:
       - name: customer_id
         description: >
           Natural primary key for the customer account, sourced from `raw_customers.customer_id`.
-          Varchar. Stable across refreshes — use for joins to all downstream models.
+          Varchar. Stable across refreshes, use for joins to all downstream models.
         data_tests:
           - unique
           - not_null
 
       - name: first_name
         description: >
-          Customer's given name as entered at registration. Not normalised — may contain
+          Customer's given name as entered at registration. Not normalised, may contain
           mixed casing. For display purposes, apply INITCAP in the BI layer.
         data_tests:
           - not_null
 
       - name: last_name
         description: >
-          Customer's family name as entered at registration. Not normalised — may contain
+          Customer's family name as entered at registration. Not normalised, may contain
           mixed casing. For display purposes, apply INITCAP in the BI layer.
         data_tests:
           - not_null
@@ -56,28 +56,28 @@ models:
         description: >
           {{ doc('pii_warning') }}
 
-          Customer contact phone number. Nullable — not required at registration.
+          Customer contact phone number. Nullable, not required at registration.
           Format is not validated or normalised during staging.
 
       - name: address
         description: >
-          Street address of the customer. **Always NULL in this model** — this field does
+          Street address of the customer. **Always NULL in this model**, this field does
           not exist in the raw source and is stubbed for schema compatibility with
           the haunted house visitor schema.
 
       - name: city
         description: >
-          City of the customer. **Always NULL in this model** — not present in the raw
+          City of the customer. **Always NULL in this model**, not present in the raw
           source. Stubbed for haunted house schema compatibility.
 
       - name: state
         description: >
-          State code of the customer (e.g. 'CA', 'TX'). **Always NULL in this model** —
+          State code of the customer (e.g. 'CA', 'TX'). **Always NULL in this model**,
           not present in the raw source. Stubbed for haunted house schema compatibility.
 
       - name: zip_code
         description: >
-          Postal zip code of the customer. **Always NULL in this model** — not present in
+          Postal zip code of the customer. **Always NULL in this model**, not present in
           the raw source. Stubbed for haunted house schema compatibility.
 
       - name: age
@@ -85,13 +85,13 @@ models:
           Customer's current age in whole years, calculated as
           `DATEDIFF('year', date_of_birth, CURRENT_DATE())`. Recalculated on every refresh,
           so this value changes when a customer has a birthday. Do not use this column for
-          point-in-time historical analysis — join to a snapshot instead.
+          point-in-time historical analysis, join to a snapshot instead.
         data_tests:
           - not_null
 
       - name: gender
         description: >
-          Customer's gender. **Always NULL in this model** — not collected in the source
+          Customer's gender. **Always NULL in this model**, not collected in the source
           system. Stubbed for haunted house schema compatibility.
 
       - name: is_vip_member
@@ -106,13 +106,13 @@ models:
 
       - name: marketing_opt_in
         description: >
-          Boolean. **Always FALSE in this model** — marketing opt-in data is not collected
+          Boolean. **Always FALSE in this model**, marketing opt-in data is not collected
           in the raw source. Stubbed for schema compatibility. Do not use for marketing
-          audience targeting — all customers would be excluded.
+          audience targeting, all customers would be excluded.
 
       - name: preferred_scare_level
         description: >
-          Integer (1–3). Derived from `membership_type` as a proxy for haunted experience
+          Integer (1-3). Derived from `membership_type` as a proxy for haunted experience
           preference:
 
           | membership_type | preferred_scare_level |
@@ -121,7 +121,7 @@ models:
           | gold            | 2 (medium)           |
           | all others      | 1 (low)              |
 
-          This is an approximation — no direct scare preference data is captured in the source.
+          This is an approximation, no direct scare preference data is captured in the source.
         data_tests:
           - not_null
 

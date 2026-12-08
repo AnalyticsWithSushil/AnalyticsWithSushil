@@ -103,7 +103,7 @@ dbt compare --select dbt_v2_batch_orders+ --defer
 Invocation: `da5ea079-b859-43d4-b4e5-65ccac981fb8`.
 
 Compare stopped with: `Compare command requires a state manifest (via --state,
---defer-state, or dbt Cloud)`. No production diff was available. The build and
+--defer-state, or dbt platform)`. No production diff was available. The build and
 failure-mode results above validate development only; a future production
 comparison requires a configured state baseline.
 

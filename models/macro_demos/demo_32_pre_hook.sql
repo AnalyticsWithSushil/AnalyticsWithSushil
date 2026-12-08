@@ -12,7 +12,7 @@
 /*
   demo_32_pre_hook
   ----------------
-  Demonstrates the pre_hook LIST syntax — multiple session parameters
+  Demonstrates the pre_hook LIST syntax: multiple session parameters
   applied before the model runs, each as a separate SQL call.
 
   The three hooks and why they matter:
@@ -23,23 +23,23 @@
        produce different CONVERT_TIMEZONE() results in the same model.
        Fix: lock every session to UTC before any timestamp arithmetic.
 
-  2. WEEK_START = 1  (Monday — ISO 8601)
+  2. WEEK_START = 1  (Monday: ISO 8601)
        Snowflake default is 0 (Sunday). DATEADD/WEEK and DATE_TRUNC('week')
-       both depend on this setting. Theme-park operations run Mon–Sun
+       both depend on this setting. Theme-park operations run Mon-Sun
        (weekly event schedules, crew rosters, revenue reports all start
        Monday). Without this hook, date_trunc('week', visit_date) anchors
        on Sunday and every weekly bucket is off by one day.
        PROOF: the week_start_day column will always read 'Mon' when this
-       hook is active. Remove the hook and re-run — it flips to 'Sun'.
+       hook is active. Remove the hook and re-run: it flips to 'Sun'.
 
   3. USE_CACHED_RESULT = FALSE
        Snowflake caches result sets and can serve the same bytes for up
        to 24 hours without re-executing the query. For a revenue dashboard
        that refreshes every 15 minutes, a cached result is stale the moment
        new data loads. Disabling the cache guarantees a live re-execution
-       every dbt run — mandatory for any financial or compliance model.
+       every dbt run: mandatory for any financial or compliance model.
 
-  ALTERNATIVE — reusable macro instead of inline strings:
+  ALTERNATIVE: reusable macro instead of inline strings:
     pre_hook="set_session_params(timezone='UTC', week_start=1, use_cached_result=false)"
     Both approaches produce the same result. Use the list for simple one-off
     settings; use the macro when the same bundle applies to many models.

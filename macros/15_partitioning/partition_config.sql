@@ -1,7 +1,7 @@
 {#
   get_partition_config(date_column, granularity='day')
   Generates adapter-appropriate partitioning / clustering DDL config.
-  Snowflake has no native partitioning — emits a CLUSTER BY post-hook instead.
+  Snowflake has no native partitioning: emits a CLUSTER BY post-hook instead.
   BigQuery    → partition_by config dict (used in {{ config(...) }})
   Usage:
     Snowflake post_hook: "{{ get_cluster_by_sql(['visit_date', 'house_id']) }}"
@@ -21,7 +21,7 @@
             "granularity": "{{ granularity }}"
         }
     {% else %}
-        {# Snowflake / other: no native partition — use cluster by instead #}
+        {# Snowflake / other: no native partition: use cluster by instead #}
         {{ date_column }}
     {% endif %}
 

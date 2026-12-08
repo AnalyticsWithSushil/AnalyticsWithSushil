@@ -8,7 +8,7 @@ This project uses dbt on Snowflake.
 - Profile name: `dbt_batch`
 - Adapter from `requirements.txt`: `dbt-snowflake==1.11.3`
 - Warehouse target inferred from the environment and macros: Snowflake
-- dbt runtime in this workspace: Fusion preview
+- dbt runtime in this workspace: dbt v2 preview
 
 Packages in `packages.yml`:
 

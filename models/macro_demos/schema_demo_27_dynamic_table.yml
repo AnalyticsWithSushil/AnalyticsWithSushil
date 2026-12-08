@@ -26,15 +26,15 @@ models:
 
       Creates a DYNAMIC TABLE that Snowflake automatically refreshes within
       1 minute of any change in the upstream fct_sales table.  The query
-      aggregates sales revenue by visit_date, category, and location —
+      aggregates sales revenue by visit_date, category, and location,
       a typical real-time analytics pattern where dashboards need
       sub-minute freshness without manual scheduling.
 
       Key config options exercised:
-        target_lag   = '1 minute'  — data is at most 1 minute stale
+        target_lag   = '1 minute', data is at most 1 minute stale
         warehouse    = 'COMPUTE_WH'
-        refresh_mode = 'AUTO'      — incremental when possible, full fallback
-        initialize   = 'ON_CREATE' — populated immediately on first dbt run
+        refresh_mode = 'AUTO', incremental when possible, full fallback
+        initialize   = 'ON_CREATE', populated immediately on first dbt run
 
       Prerequisites:
         GRANT CREATE DYNAMIC TABLE ON SCHEMA <db>.<schema> TO ROLE <dbt_role>;

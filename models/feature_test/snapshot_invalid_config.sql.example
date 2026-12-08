@@ -13,5 +13,5 @@
 --   Older runtimes could show long Python output during snapshot validation.
 --
 -- After:
---   Newer dbt/Fusion should show the relevant snapshot validation message
+--   Newer dbt v2 should show the relevant snapshot validation message
 --   directly, without an internal traceback.

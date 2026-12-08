@@ -1,7 +1,7 @@
 version: 2
 
 # ---------------------------------------------------------------------------
-# Exposures — downstream consumers of dbt models
+# Exposures, downstream consumers of dbt models
 # ---------------------------------------------------------------------------
 # Exposures extend the lineage graph beyond the warehouse to show which BI
 # dashboards, ML models, and applications depend on each mart model.
@@ -110,8 +110,8 @@ exposures:
       revenue, discount usage, and spend tiers across date buckets relative to October 31.
       Used by the Marketing team to evaluate promotional timing and pricing strategy.
 
-      Parameterised by `var('halloween_analysis_start_date')` — defaults to 2023-01-01.
-      Refreshed daily; most relevant October–November.
+      Parameterised by `var('halloween_analysis_start_date')`, defaults to 2023-01-01.
+      Refreshed daily; most relevant October-November.
     owner:
       name: Marketing Analytics
       email: analytics@themeparkanalytics.com

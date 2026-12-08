@@ -14,7 +14,7 @@
 {#
   demo_27_dynamic_table
   -----------------------------------------------------------------------
-  MATERIALIZATION: dynamic_table  (custom — macros/materializations/snowflake/dynamic_table.sql)
+  MATERIALIZATION: dynamic_table  (custom: macros/materializations/snowflake/dynamic_table.sql)
 
   WHAT IS A SNOWFLAKE DYNAMIC TABLE?
   ------------------------------------
@@ -24,11 +24,11 @@
   specified TARGET_LAG.
 
   Unlike a standard materialized view, a Dynamic Table:
-    • Supports multi-level pipelines  — dynamic tables can ref other dynamic tables.
-    • Uses incremental computation    — Snowflake tracks what changed and only
+    • Supports multi-level pipelines: dynamic tables can ref other dynamic tables.
+    • Uses incremental computation: Snowflake tracks what changed and only
                                         re-processes new/modified rows (REFRESH_MODE = AUTO / INCREMENTAL).
-    • Is warehouse-driven             — consumes credits from a designated warehouse.
-    • Integrates with Snowflake Tasks — can be used as a DOWNSTREAM target trigger.
+    • Is warehouse-driven: consumes credits from a designated warehouse.
+    • Integrates with Snowflake Tasks: can be used as a DOWNSTREAM target trigger.
 
   KEY CONFIG OPTIONS  (all passed inside the `meta` dict)
   ---------------------------------------------------------
@@ -40,13 +40,13 @@
   warehouse    REQUIRED  Virtual warehouse that powers the automatic refresh jobs.
                           Example: 'COMPUTE_WH'
 
-  refresh_mode OPTIONAL  AUTO        (default) — Snowflake chooses INCREMENTAL when
+  refresh_mode OPTIONAL  AUTO        (default): Snowflake chooses INCREMENTAL when
                                        possible, falls back to FULL otherwise.
-                          INCREMENTAL — always incremental (fails if not supported).
-                          FULL        — always full re-materialisation.
+                          INCREMENTAL: always incremental (fails if not supported).
+                          FULL: always full re-materialisation.
 
-  initialize   OPTIONAL  ON_CREATE   (default) — populates data immediately at creation.
-                          ON_SCHEDULE — waits until the next scheduled refresh cycle.
+  initialize   OPTIONAL  ON_CREATE   (default): populates data immediately at creation.
+                          ON_SCHEDULE: waits until the next scheduled refresh cycle.
 
   GENERATED DDL
   -------------
@@ -62,7 +62,7 @@
   THIS MODEL
   ----------
   Builds a continuously-refreshed sales summary aggregated by
-  visit_date × category × location — a typical real-time analytics
+  visit_date × category × location: a typical real-time analytics
   use case where dashboards need sub-minute data freshness without
   running expensive scheduled tasks.
 

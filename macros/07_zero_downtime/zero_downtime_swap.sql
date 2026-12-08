@@ -3,7 +3,7 @@
   Clone-and-swap pattern for zero-downtime mart rebuilds.
   pre_swap_clone  → backs up the existing table before the build starts
   post_swap_table → atomically swaps staging into production after build succeeds
-  BI dashboards see no downtime — the swap is instantaneous from their perspective.
+  BI dashboards see no downtime: the swap is instantaneous from their perspective.
   Usage in model config:
     pre_hook="{{ pre_swap_clone() }}"
     post_hook="{{ post_swap_table(this.schema ~ '.my_model_staging') }}"

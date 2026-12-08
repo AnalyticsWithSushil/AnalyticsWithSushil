@@ -25,7 +25,7 @@ renamed as (
         iff(membership_type in ('gold', 'platinum'),
             true, false)::boolean                               as is_vip_member,
 
-        -- marketing_opt_in not in source — default false
+        -- marketing_opt_in not in source: default false
         false::boolean                                          as marketing_opt_in,
 
         -- Derive preferred scare level from membership tier

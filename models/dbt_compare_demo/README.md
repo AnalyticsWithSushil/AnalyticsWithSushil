@@ -123,7 +123,7 @@ Observed Studio result:
 0 failures
 ```
 
-A dbt Cloud CI run also built the controlled change successfully in an isolated
+A dbt platform CI run also built the controlled change successfully in an isolated
 comparison schema.
 
 ## Step 2. Compare development with deployed staging
@@ -134,7 +134,7 @@ Run:
 dbt compare --select dbt_v2_static_analysis_daily_quality+ --defer --vars '{"dbt_compare_demo_mode":"ten_percent_uplift"}'
 ```
 
-The compare command needs a deployed state manifest. The dbt Cloud CI run used
+The compare command needs a deployed state manifest. The dbt platform CI run used
 the configured staging deferral environment and completed successfully in eight
 seconds.
 
@@ -148,7 +148,7 @@ That local message means the baseline manifest was unavailable in the workspace.
 It does not mean the staging relation was missing.
 
 For self-managed execution, provide the manifest with `--state` or
-`--defer-state`. In dbt Cloud CI, configure the deferring environment so the
+`--defer-state`. In dbt platform CI, configure the deferring environment so the
 baseline is supplied automatically.
 
 ## Observed comparison
@@ -210,7 +210,7 @@ dbt build --select +dbt_v2_static_analysis_daily_quality+
 ## Important limitations
 
 1. The baseline model must already exist in the deployed environment.
-2. Compare requires a state manifest or a dbt Cloud deferring environment.
+2. Compare requires a state manifest or a dbt platform deferring environment.
 3. Build the development relation before running compare.
 4. Compare results describe data differences, not whether those differences are
    good or bad.
