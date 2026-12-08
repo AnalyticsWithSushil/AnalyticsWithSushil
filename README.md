@@ -448,6 +448,7 @@ engineering patterns, feel free to reach out using any of the channels below.
 
 <p align="left">
   <a href="mailto:analyticswithsushil@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://www.youtube.com/@AnalyticsWithSushil"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" /></a>
   <a href="https://www.linkedin.com/in/sushil-behera/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="https://www.analyticswithsushil.com"><img src="https://img.shields.io/badge/Website-8B5CF6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
   <a href="https://github.com/AnalyticsWithSushil/AnalyticsWithSushil"><img src="https://img.shields.io/badge/Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
@@ -457,6 +458,7 @@ engineering patterns, feel free to reach out using any of the channels below.
 | --- | --- |
 | ✉️ Email | [analyticswithsushil@gmail.com](mailto:analyticswithsushil@gmail.com) |
 | 🌐 Website | [analyticswithsushil.com](https://www.analyticswithsushil.com) |
+| ▶️ YouTube | [@AnalyticsWithSushil](https://www.youtube.com/@AnalyticsWithSushil) |
 | 💼 LinkedIn | [sushil-behera](https://www.linkedin.com/in/sushil-behera/) |
 | 💻 Repository | [AnalyticsWithSushil](https://github.com/AnalyticsWithSushil/AnalyticsWithSushil) |
 
